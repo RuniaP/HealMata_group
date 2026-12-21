@@ -5,6 +5,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Card, ChoiceChips, GradientButton, NoteText, PrimaryButton, ScreenContainer, StatusPill } from '../../../../components';
 import { colors, spacing, typography } from '../../../../theme';
 import type { AppStackParamList } from '../../../../types';
+import { ReportBody } from '../../components/ReportBody';
 import { useReportPreview } from '../../hooks';
 import { DEFAULT_PERIOD, REPORT_PERIODS } from '../../utils/reportPeriods';
 import { R, coverageLabel, overviewText, periodLabel } from '../../utils/reportText';
@@ -42,6 +43,7 @@ export function ReportAnalysisScreen({ navigation }: Props) {
         <PrimaryButton title="Báo cáo đã lưu" variant="secondary" onPress={() => navigation.navigate('ReportList')} />
         <PrimaryButton title="Mở ghi nhận nguồn" variant="ghost" onPress={() => navigation.navigate('MainTabs', { screen: 'Health' })} />
       </Card>
+      {a ? <ReportBody preview report={{ analysis: a, previous: data?.previous ?? null, medicine: null }} /> : null}
     </ScreenContainer>
   );
 }

@@ -13,6 +13,8 @@ export type SyncDeps = {
   senders: Record<QueuedOpKind, (op: QueuedOp) => Promise<unknown>>;
   /** Đang biết là offline (mất mạng hoặc đang giả lập): không gọi server. */
   isOffline: () => boolean;
+  /** Hỏi server thao tác đã được ghi chưa (chỉ dùng khi đã từng thử gửi hoặc không rõ kết quả). */
+  lookup?: (op: QueuedOp) => Promise<'DONE' | 'NOT_FOUND'>;
   now?: () => Date;
 };
 
@@ -65,6 +67,11 @@ export function createSyncService(deps: SyncDeps) {
         break;
       }
       try {
+        if (deps.lookup && (op.uncertain || op.attempts > 0) && (await deps.lookup(op)) === 'DONE') {
+          await storage.remove(accountId, op.id); // server đã ghi từ lần trước: không gửi lại
+          report.sent += 1;
+          continue;
+        }
         await senders[op.kind](op);
         await storage.remove(accountId, op.id);
         report.sent += 1;

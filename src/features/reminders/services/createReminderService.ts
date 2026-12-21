@@ -8,6 +8,8 @@ export type ReminderDeps = {
   port: NotificationPort;
   prefs: ReminderPreferenceStore;
   listSchedules: (profileId: string) => Promise<ScheduleDto[]>;
+  /** Báo cho server khi người dùng bật/tắt nhắc (không chặn, không ném lỗi). */
+  onToggle?: (enabled: boolean, profileIds: string[]) => Promise<void>;
   now?: () => Date;
 };
 
@@ -74,6 +76,7 @@ export function createReminderService(deps: ReminderDeps) {
   async function enable(accountId: string, profileIds: string[]): Promise<{ needsPermission: boolean; plan: ReminderPlanResult | null }> {
     const pref = await prefs.load(accountId);
     await prefs.save(accountId, { enabled: true, plan: pref.plan });
+    void deps.onToggle?.(true, profileIds);
     if ((await port.getPermission()) !== 'granted') return { needsPermission: true, plan: null };
     return { needsPermission: false, plan: await update(accountId, profileIds) };
   }
@@ -82,6 +85,7 @@ export function createReminderService(deps: ReminderDeps) {
   async function disable(accountId: string): Promise<void> {
     await prefs.save(accountId, { enabled: false, plan: null });
     await port.cancelAll();
+    void deps.onToggle?.(false, []);
   }
 
   /** Cập nhật nếu đang bật và có quyền; không bao giờ ném lỗi (dùng sau khi sửa lịch và khi mở app). */

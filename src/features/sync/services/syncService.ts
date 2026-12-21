@@ -3,13 +3,16 @@ import { medicationService } from '../../medication/services';
 import { useConnectivityStore } from '../../../services/connectivity';
 import { careService } from '../../care/services/careService';
 import type { CareCompletePayload, DoseConfirmPayload, HealthRecordPayload } from '../types';
+import { GROUP_BACKEND } from '../../auth/utils/demoConfig';
 import { createSyncService } from './createSyncService';
+import { lookupOperation } from './groupOperationApi';
 import { secureSyncStorage } from './syncStorage';
 
 /** Hàng đợi offline dùng trong app: gửi lại qua đúng các service đang dùng (backend thật hoặc mock). */
 export const syncService = createSyncService({
   storage: secureSyncStorage,
   isOffline: () => useConnectivityStore.getState().isOffline(),
+  lookup: GROUP_BACKEND ? lookupOperation : undefined,
   senders: {
     DOSE_CONFIRM: (op) => {
       const p = op.payload as DoseConfirmPayload;

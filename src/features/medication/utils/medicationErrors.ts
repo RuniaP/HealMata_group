@@ -16,6 +16,13 @@ export function toMedicationErrorMessage(error: unknown, isWrite = false): strin
         return 'Bạn không có quyền thực hiện thao tác này cho hồ sơ này.';
       case 'OPERATION_KEY_REUSED':
         return 'Thao tác này đã được gửi với nội dung khác. Hãy thực hiện lại từ đầu.';
+      case 'VALIDATION_FAILED': {
+        const m = error.serverMessage ?? '';
+        if (/before scheduled time/i.test(m)) return 'Chưa đến giờ uống: chỉ ghi nhận được từ 2 giờ trước giờ theo lịch.';
+        if (/older than|backfill/i.test(m)) return 'Đã quá 7 ngày kể từ giờ uống nên không thể ghi nhận hoặc hiệu chỉnh nữa.';
+        if (/future/i.test(m)) return 'Thời điểm uống không được ở tương lai.';
+        break;
+      }
     }
   }
   return toAuthErrorMessage(error);

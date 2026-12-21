@@ -1452,5 +1452,11 @@
   "Nội dung AI được hiển thị theo bản backend trả về. Báo cáo đã tạo có thể giữ ngôn ngữ ban đầu.": "AI content is displayed as returned by the server. Saved reports may retain their original language.",
   "Phân tích trên máy chủ": "Server analysis",
   "Biểu đồ sức khỏe": "Health charts",
-  "Căng thẳng": "Stress"
+  "Căng thẳng": "Stress",
+  "AI · Dữ liệu của bạn": "AI · Your data",
+  "Xem trước · Dữ liệu của bạn": "Preview · Your data",
+  "Báo cáo sức khỏe AI": "AI health report",
+  "Chưa đến giờ uống: chỉ ghi nhận được từ 2 giờ trước giờ theo lịch.": "Not time yet: you can only record from 2 hours before the scheduled time.",
+  "Đã quá 7 ngày kể từ giờ uống nên không thể ghi nhận hoặc hiệu chỉnh nữa.": "More than 7 days have passed since the scheduled time, so this can no longer be recorded or amended.",
+  "Thời điểm uống không được ở tương lai.": "The time taken cannot be in the future."
 }

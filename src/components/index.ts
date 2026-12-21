@@ -28,3 +28,4 @@ export * from './OfflineBanner';
 export * from './ProfileSwitchBar';
 export * from './DateTimeField';
 export * from './PlotChart';
+export * from './ScoreRing';

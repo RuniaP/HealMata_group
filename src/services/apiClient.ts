@@ -185,6 +185,10 @@ function groupRouteAllowed(method: Method, path: string): boolean {
   if (/^\/profiles\/[^/]+\/medication-schedules\/[^/]+$/.test(path)) return method === 'GET' || method === 'PATCH';
   if (method === 'GET' && /^\/profiles\/[^/]+\/(today|dose-history|dose-occurrences\/[^/]+)$/.test(path)) return true;
   if (method === 'POST' && /^\/profiles\/[^/]+\/dose-occurrences\/[^/]+\/events$/.test(path)) return true;
+  if (method === 'GET' && /^\/operations\/[^/]+$/.test(path)) return true;
+  if (method === 'PUT' && /^(\/profiles\/[^/]+\/reminder-preferences|\/devices\/[^/]+)$/.test(path)) return true;
+  if (method === 'DELETE' && /^\/devices\/[^/]+$/.test(path)) return true;
+  if (method === 'GET' && /^\/profiles\/[^/]+\/reminder-preferences$/.test(path)) return true;
   if (method === 'GET' && /^\/profiles\/[^/]+\/(analysis|reports|reports\/[^/]+)$/.test(path)) return true;
   if (method === 'POST' && /^\/profiles\/[^/]+\/reports$/.test(path)) return true;
   if (method === 'POST' && /^\/profiles\/[^/]+\/check-ins(\/[^/]+\/(answers|submit))?$/.test(path)) return true;
@@ -220,6 +224,7 @@ async function request<T>(method: Method, path: string, body?: unknown, options:
 export const apiClient = {
   get: <T>(path: string, options?: RequestOptions) => request<T>('GET', path, undefined, options),
   post: <T>(path: string, body?: unknown, options?: RequestOptions) => request<T>('POST', path, body, options),
+  put: <T>(path: string, body?: unknown, options?: RequestOptions) => request<T>('PUT', path, body, options),
   patch: <T>(path: string, body?: unknown, options?: RequestOptions) => request<T>('PATCH', path, body, options),
   delete: <T>(path: string, options?: RequestOptions, body?: unknown) => request<T>('DELETE', path, body, options),
   setUnauthorizedHandler(handler: (() => void) | null) {

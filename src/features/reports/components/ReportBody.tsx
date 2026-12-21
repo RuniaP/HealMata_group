@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Pressable } from 'react-native';
 import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Card, NoteText, PlotChart, ProgressBar, StatusPill, type PlotSeries } from '../../../components';
+import { Card, NoteText, PlotChart, ProgressBar, ScoreRing, StatusPill, type PlotSeries } from '../../../components';
 import { colors, spacing, typography } from '../../../theme';
 import { addDays } from '../../../utils/dateTime';
 import type { DailySummary, ReportDto } from '../types';
@@ -42,6 +42,13 @@ export function ReportBody({ report, preview = false, footer }: Props) {
   const ai = report.ai;
   return (
     <>
+      {preview ? (
+      <View style={styles.hero}>
+        <Text style={styles.eyebrow}>{tr(report.ai ? 'AI · Dữ liệu của bạn' : 'Xem trước · Dữ liệu của bạn')}</Text>
+        <Text style={styles.reportTitle}>{tr('Báo cáo sức khỏe AI')}</Text>
+        <Text style={styles.range}>{`${a.range.from} – ${a.range.to}`}</Text>
+      </View>
+      ) : null}
       {ai ? (
         <Card>
           <Text style={styles.heading}>{tr('Nhận xét của AI')}</Text>
@@ -78,10 +85,7 @@ export function ReportBody({ report, preview = false, footer }: Props) {
       <Card>
         <Text style={styles.heading}>{tr(R.scoreTitle)}</Text>
         <View style={styles.scoreWrap}>
-          <View style={styles.ring}>
-            <Text style={styles.ringNumber}>{a.score === null ? '—' : a.score}</Text>
-            <Text style={styles.ringUnit}>/100</Text>
-          </View>
+          <ScoreRing score={a.score} />
           <View style={styles.bars}>
             {R.categories.map((c, i) => {
               const v = a.categoryScores[i];
@@ -189,6 +193,10 @@ const styles = StyleSheet.create({
   sub: { ...typography.lead, color: colors.textPrimary, fontWeight: '600', marginTop: spacing.smMd, marginBottom: 2 },
   text: { ...typography.lead, color: colors.textPrimary, marginBottom: spacing.xs ?? 4 },
   bullet: { ...typography.lead, color: colors.textPrimary, marginBottom: 2 },
+  hero: { marginBottom: spacing.md, gap: 4 },
+  eyebrow: { ...typography.caption, color: colors.primaryDark },
+  reportTitle: { ...typography.heading, fontSize: 28, lineHeight: 34, color: colors.textPrimary },
+  range: { ...typography.label, color: colors.textSecondary },
   scoreWrap: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginVertical: spacing.sm },
   ring: { width: 92, height: 92, borderRadius: 46, borderWidth: 9, borderColor: colors.ringArc, alignItems: 'center', justifyContent: 'center' },
   ringNumber: { ...typography.heading, fontSize: 26, color: colors.primaryDark },
