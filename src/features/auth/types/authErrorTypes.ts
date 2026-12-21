@@ -1,4 +1,4 @@
-import type { ApiError } from '../../../services/apiClient';
+import type { ApiError } from '@services/apiClient';
 
 /** Lỗi từ API Auth: code máy đọc, httpStatus, request_id, fields. */
 export type AuthApiError = ApiError;

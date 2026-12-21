@@ -1,6 +1,6 @@
-import { shouldMock } from '../../auth/utils/demoConfig';
-import { familyApi, familyApiMock } from '../api';
-import type { FamilyOverview } from '../types';
+import { shouldMock } from '@features/auth/utils/demoConfig';
+import { familyApi, familyApiMock } from '@features/family/api';
+import type { FamilyOverview } from '@features/family/types';
 
 const api = shouldMock('family') ? familyApiMock : familyApi;
 

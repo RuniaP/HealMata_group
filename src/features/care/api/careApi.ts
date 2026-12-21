@@ -1,5 +1,5 @@
-import { apiClient, type RequestOptions } from '../../../services/apiClient';
-import { tokenStorageService } from '../../auth/services/tokenStorageService';
+import { apiClient, type RequestOptions } from '@services/apiClient';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
 import type {
   CareCandidatesResponse,
   CareTaskDto,
@@ -8,7 +8,7 @@ import type {
   CreateCareTaskRequest,
   HandoffRequest,
   ReassignRequest,
-} from '../types';
+} from '@features/care/types';
 
 /** Việc chăm sóc và bàn giao. */
 export type CareApi = {

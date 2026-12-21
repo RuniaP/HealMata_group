@@ -1,1 +1,1 @@
-export * from './navigationTypes';
+export * from '@app_types/navigationTypes';

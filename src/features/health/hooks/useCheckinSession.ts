@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import { useActiveProfile, useCurrentUser } from '../../auth';
-import { checkinDraftKey, useCheckinDraftStore, type CheckinDraft } from '../stores';
+import { useActiveProfile, useCurrentUser } from '@features/auth';
+import { checkinDraftKey, useCheckinDraftStore, type CheckinDraft } from '@features/health/stores';
 
 /** Nháp AI hỏi thăm của hồ sơ đang xem, cùng các thao tác gắn sẵn với đúng nháp đó. */
 export function useCheckinSession() {

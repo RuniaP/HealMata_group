@@ -1,6 +1,6 @@
-import React from 'react';
-import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import { colors, radius, shadows, spacing } from '../theme';
+import React from "react";
+import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
+import { colors, radius, shadows, spacing } from "@theme/index";
 
 type Props = { children: React.ReactNode; style?: StyleProp<ViewStyle> };
 

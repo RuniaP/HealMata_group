@@ -1,28 +1,47 @@
-import { useTranslation } from '../../../../i18n/language';
-import React, { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text } from 'react-native';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Card, ConfirmDialog, GradientButton, NoteText, PrimaryButton, ScreenContainer, StatusPill, SummaryList } from '../../../../components';
-import { useFocusResource } from '../../../../hooks/useFocusResource';
-import { ApiError, createIdempotencyKey } from '../../../../services/apiClient';
-import { colors, spacing, typography } from '../../../../theme';
-import type { AppStackParamList } from '../../../../types';
-import { AuthErrorState } from '../../../auth/components';
-import { bookingService } from '../../services/bookingService';
-import { CANCEL_NOTE, bookingRows, formatDeadline, policyRows } from '../../utils/bookingMeta';
-import { toBookingErrorMessage } from '../../utils/bookingErrors';
+import { useTranslation } from "@i18n/language";
+import React, { useCallback, useRef, useState } from "react";
+import { ActivityIndicator, StyleSheet, Text } from "react-native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import {
+  Card,
+  ConfirmDialog,
+  GradientButton,
+  NoteText,
+  PrimaryButton,
+  ScreenContainer,
+  StatusPill,
+  SummaryList,
+} from "@components/index";
+import { useFocusResource } from "@hooks/useFocusResource";
+import { ApiError, createIdempotencyKey } from "@services/apiClient";
+import { colors, spacing, typography } from "@theme/index";
+import type { AppStackParamList } from "@app_types/index";
+import { AuthErrorState } from "@features/auth/components";
+import { bookingService } from "@features/booking/services/bookingService";
+import {
+  CANCEL_NOTE,
+  bookingRows,
+  formatDeadline,
+  policyRows,
+} from "@features/booking/utils/bookingMeta";
+import { toBookingErrorMessage } from "@features/booking/utils/bookingErrors";
 
-type Props = NativeStackScreenProps<AppStackParamList, 'BookingManage'>;
+type Props = NativeStackScreenProps<AppStackParamList, "BookingManage">;
 
 /** Điều kiện và ảnh hưởng tiền (prototype HM-SCR-57 + popup HM-POP-18 xác nhận hủy). */
 export function BookingManageScreen({ navigation, route }: Props) {
   const tr = useTranslation();
   const { bookingId } = route.params;
   const loader = useCallback(async () => {
-    const [booking, policy] = await Promise.all([bookingService.getBooking(bookingId), bookingService.getPolicy(bookingId)]);
+    const [booking, policy] = await Promise.all([
+      bookingService.getBooking(bookingId),
+      bookingService.getPolicy(bookingId),
+    ]);
     return { booking, policy };
   }, [bookingId]);
-  const { status, data, error, reload } = useFocusResource(loader, { mapError: (e) => toBookingErrorMessage(e) });
+  const { status, data, error, reload } = useFocusResource(loader, {
+    mapError: (e) => toBookingErrorMessage(e),
+  });
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -34,13 +53,18 @@ export function BookingManageScreen({ navigation, route }: Props) {
   const onCancel = async () => {
     if (!b || busy) return;
     // Cùng ý định (cùng phiên bản lịch) dùng lại cùng khóa: bấm lại sau lỗi mạng không tạo hai yêu cầu hoàn.
-    if (!keyRef.current || keyRef.current.version !== b.version) keyRef.current = { version: b.version, key: createIdempotencyKey() };
+    if (!keyRef.current || keyRef.current.version !== b.version)
+      keyRef.current = { version: b.version, key: createIdempotencyKey() };
     setBusy(true);
     setActionError(null);
     try {
-      await bookingService.cancel(bookingId, { expected_version: b.version }, keyRef.current.key);
+      await bookingService.cancel(
+        bookingId,
+        { expected_version: b.version },
+        keyRef.current.key,
+      );
       setAsking(false);
-      navigation.replace('BookingRefund', { bookingId });
+      navigation.replace("BookingRefund", { bookingId });
     } catch (e) {
       setAsking(false);
       setActionError(toBookingErrorMessage(e, true));
@@ -52,37 +76,91 @@ export function BookingManageScreen({ navigation, route }: Props) {
   };
 
   return (
-    <ScreenContainer tab="Today" title="Đổi hoặc hủy lịch" onBack={() => navigation.goBack()}>
-      {status === 'loading' && !data ? <ActivityIndicator color={colors.primary} /> : null}
-      {status === 'error' && !data ? (
+    <ScreenContainer
+      tab="Today"
+      title="Đổi hoặc hủy lịch"
+      onBack={() => navigation.goBack()}
+    >
+      {status === "loading" && !data ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : null}
+      {status === "error" && !data ? (
         <Card>
           <Text style={styles.error}>{tr(error)}</Text>
-          <PrimaryButton title="Thử lại" variant="secondary" onPress={() => void reload()} />
+          <PrimaryButton
+            title="Thử lại"
+            variant="secondary"
+            onPress={() => void reload()}
+          />
         </Card>
       ) : null}
       {b && p ? (
-        b.status === 'CANCELLED' && b.refund ? (
+        b.status === "CANCELLED" && b.refund ? (
           <Card>
-            <Text style={styles.heading}>{tr('Yêu cầu hoàn tiền đã tồn tại')}</Text>
-            <SummaryList rows={[['Tham chiếu', b.refund.reference]]} />
-            <GradientButton title="Theo dõi hoàn tiền" onPress={() => navigation.replace('BookingRefund', { bookingId })} />
+            <Text style={styles.heading}>
+              {tr("Yêu cầu hoàn tiền đã tồn tại")}
+            </Text>
+            <SummaryList rows={[["Tham chiếu", b.refund.reference]]} />
+            <GradientButton
+              title="Theo dõi hoàn tiền"
+              onPress={() => navigation.replace("BookingRefund", { bookingId })}
+            />
           </Card>
         ) : (
           <Card>
-            <Text style={styles.heading}>{tr('Điều kiện hiện tại')}</Text>
+            <Text style={styles.heading}>{tr("Điều kiện hiện tại")}</Text>
             <SummaryList rows={bookingRows(b)} />
             {p.can_change || p.can_cancel ? (
-              <StatusPill label={`Đổi hoặc hủy được đến ${formatDeadline(p.deadline_at)}`} tone="success" />
+              <StatusPill
+                label={`Đổi hoặc hủy được đến ${formatDeadline(p.deadline_at)}`}
+                tone="success"
+              />
             ) : (
-              <StatusPill label={p.blocked_reason === 'NOT_CONFIRMED' ? 'Lịch chưa được xác nhận' : 'Đã quá thời hạn đổi hoặc hủy'} tone="warn" />
+              <StatusPill
+                label={
+                  p.blocked_reason === "NOT_CONFIRMED"
+                    ? "Lịch chưa được xác nhận"
+                    : "Đã quá thời hạn đổi hoặc hủy"
+                }
+                tone="warn"
+              />
             )}
             <SummaryList rows={policyRows(p)} />
-            {p.blocked_reason === 'WINDOW_CLOSED' ? <NoteText>{tr('Lịch này không còn đổi hoặc hủy được trong ứng dụng. Giữ nguyên lịch hiện tại.')}</NoteText> : null}
-            {p.blocked_reason === 'NOT_CONFIRMED' ? <NoteText>{tr('Chỉ lịch đã xác nhận mới đổi hoặc hủy được. Kiểm tra kết quả tạo lịch ở chi tiết lịch.')}</NoteText> : null}
+            {p.blocked_reason === "WINDOW_CLOSED" ? (
+              <NoteText>
+                {tr(
+                  "Lịch này không còn đổi hoặc hủy được trong ứng dụng. Giữ nguyên lịch hiện tại.",
+                )}
+              </NoteText>
+            ) : null}
+            {p.blocked_reason === "NOT_CONFIRMED" ? (
+              <NoteText>
+                {tr(
+                  "Chỉ lịch đã xác nhận mới đổi hoặc hủy được. Kiểm tra kết quả tạo lịch ở chi tiết lịch.",
+                )}
+              </NoteText>
+            ) : null}
             <AuthErrorState message={actionError} />
-            {p.can_change ? <GradientButton title="Chọn khung giờ thay thế" onPress={() => navigation.navigate('BookingChange', { bookingId })} /> : null}
-            {p.can_cancel ? <PrimaryButton title="Xem lại và hủy lịch" variant="danger" onPress={() => setAsking(true)} /> : null}
-            <PrimaryButton title="Giữ lịch hiện tại" variant="ghost" onPress={() => navigation.goBack()} />
+            {p.can_change ? (
+              <GradientButton
+                title="Chọn khung giờ thay thế"
+                onPress={() =>
+                  navigation.navigate("BookingChange", { bookingId })
+                }
+              />
+            ) : null}
+            {p.can_cancel ? (
+              <PrimaryButton
+                title="Xem lại và hủy lịch"
+                variant="danger"
+                onPress={() => setAsking(true)}
+              />
+            ) : null}
+            <PrimaryButton
+              title="Giữ lịch hiện tại"
+              variant="ghost"
+              onPress={() => navigation.goBack()}
+            />
           </Card>
         )
       ) : null}
@@ -92,8 +170,17 @@ export function BookingManageScreen({ navigation, route }: Props) {
         title="Xác nhận hủy lịch?"
         onRequestClose={() => setAsking(false)}
         actions={[
-          { title: 'Hủy lịch và gửi yêu cầu hoàn', variant: 'danger', loading: busy, onPress: () => void onCancel() },
-          { title: 'Giữ lịch hiện tại', variant: 'secondary', onPress: () => setAsking(false) },
+          {
+            title: "Hủy lịch và gửi yêu cầu hoàn",
+            variant: "danger",
+            loading: busy,
+            onPress: () => void onCancel(),
+          },
+          {
+            title: "Giữ lịch hiện tại",
+            variant: "secondary",
+            onPress: () => setAsking(false),
+          },
         ]}
       >
         {b ? <SummaryList rows={bookingRows(b)} /> : null}
@@ -104,6 +191,14 @@ export function BookingManageScreen({ navigation, route }: Props) {
 }
 
 const styles = StyleSheet.create({
-  heading: { ...typography.heading, color: colors.textPrimary, marginBottom: spacing.sm },
-  error: { ...typography.fieldError, color: colors.error, marginBottom: spacing.smMd },
+  heading: {
+    ...typography.heading,
+    color: colors.textPrimary,
+    marginBottom: spacing.sm,
+  },
+  error: {
+    ...typography.fieldError,
+    color: colors.error,
+    marginBottom: spacing.smMd,
+  },
 });

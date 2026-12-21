@@ -1,9 +1,9 @@
-import { getActorName } from '../../../utils/actorContext';
-import { ApiError } from '../../../services/apiClient';
-import { dateInZone } from '../../../utils/dateTime';
-import type { HealthRecordDto } from '../types';
-import type { HealthApi } from './healthApi';
-import { healthMock, nextRecordId } from './mockDb';
+import { getActorName } from '@utils/actorContext';
+import { ApiError } from '@services/apiClient';
+import { dateInZone } from '@utils/dateTime';
+import type { HealthRecordDto } from '@features/health/types';
+import type { HealthApi } from '@features/health/api/healthApi';
+import { healthMock, nextRecordId } from '@features/health/api/mockDb';
 
 // API giả lập.
 const wait = (ms = 350) => new Promise<void>((r) => setTimeout(r, ms));

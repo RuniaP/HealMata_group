@@ -1,1 +1,1 @@
-export * from './HealthAmendScreen';
+export * from '@features/health/screens/amend/HealthAmendScreen';

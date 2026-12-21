@@ -1,4 +1,4 @@
-import type { AccessScopes, InvitationDto, InviteDraft, ScopeKey } from '../types';
+import type { AccessScopes, InvitationDto, InviteDraft, ScopeKey } from '@features/family/types';
 
 export const SCOPE_ORDER: ScopeKey[] = ['schedule', 'medicine', 'health', 'write', 'edit'];
 export const SCOPE_LABELS: Record<ScopeKey, string> = {

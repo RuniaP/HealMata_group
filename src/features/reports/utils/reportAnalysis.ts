@@ -1,6 +1,6 @@
-import { dateInZone } from '../../../utils/dateTime';
-import type { HealthRecordDto } from '../../health/types';
-import type { DailySummary, PreviousSummary, ReportAnalysis, ReportRange } from '../types';
+import { dateInZone } from '@utils/dateTime';
+import type { HealthRecordDto } from '@features/health/types';
+import type { DailySummary, PreviousSummary, ReportAnalysis, ReportRange } from '@features/reports/types';
 
 const NUMERIC = ['sleepHours', 'sleepQuality', 'activityMinutes', 'feeling', 'stress'] as const;
 type NumericKey = (typeof NUMERIC)[number];

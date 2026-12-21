@@ -1,15 +1,23 @@
-import { useTranslation } from '../../../../i18n/language';
-import React, { useCallback, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Card, ConfirmDialog, MenuRow, NoteText, PrimaryButton, ScreenContainer, StatusPill } from '../../../../components';
-import { colors, spacing, typography } from '../../../../theme';
-import type { AppStackParamList } from '../../../../types';
-import { AuthErrorState } from '../../../auth/components';
-import { useReminderStore } from '../../stores';
+import { useTranslation } from "@i18n/language";
+import React, { useCallback, useState } from "react";
+import { StyleSheet, Text } from "react-native";
+import { useFocusEffect } from "@react-navigation/native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import {
+  Card,
+  ConfirmDialog,
+  MenuRow,
+  NoteText,
+  PrimaryButton,
+  ScreenContainer,
+  StatusPill,
+} from "@components/index";
+import { colors, spacing, typography } from "@theme/index";
+import type { AppStackParamList } from "@app_types/index";
+import { AuthErrorState } from "@features/auth/components";
+import { useReminderStore } from "@features/reminders/stores";
 
-type Props = NativeStackScreenProps<AppStackParamList, 'ReminderDevices'>;
+type Props = NativeStackScreenProps<AppStackParamList, "ReminderDevices">;
 
 /** Thiết bị nhận nhắc (prototype HM-SCR-37). */
 export function ReminderDevicesScreen({ navigation }: Props) {
@@ -30,30 +38,60 @@ export function ReminderDevicesScreen({ navigation }: Props) {
   };
 
   return (
-    <ScreenContainer tab="Today" title="Thiết bị nhận nhắc" onBack={() => navigation.goBack()}>
+    <ScreenContainer
+      tab="Today"
+      title="Thiết bị nhận nhắc"
+      onBack={() => navigation.goBack()}
+    >
       <Card style={styles.list}>
-        <Text style={styles.heading}>{tr('Thiết bị của bạn')}</Text>
+        <Text style={styles.heading}>{tr("Thiết bị của bạn")}</Text>
         <MenuRow
           icon="phone-portrait-outline"
-          title={tr(status?.deviceName ?? 'Thiết bị này')}
-          subtitle={tr(status?.enabled ? `${status.scheduledCount} lời nhắc đang chờ` : 'Chưa bật nhắc thuốc')}
-          trailing={<StatusPill label={status?.enabled ? 'Đang nhận' : 'Chưa bật'} />}
+          title={tr(status?.deviceName ?? "Thiết bị này")}
+          subtitle={tr(
+            status?.enabled
+              ? `${status.scheduledCount} lời nhắc đang chờ`
+              : "Chưa bật nhắc thuốc",
+          )}
+          trailing={
+            <StatusPill label={status?.enabled ? "Đang nhận" : "Chưa bật"} />
+          }
           onPress={() => undefined}
           isLast
         />
       </Card>
-      <NoteText>{tr('Lời nhắc được đặt riêng trên từng thiết bị. HealMata chỉ đặt và hủy được lời nhắc trên thiết bị này; máy cũ hoặc đang offline có thể còn lời nhắc đã đặt trước đó.')}</NoteText>
+      <NoteText>
+        {tr(
+          "Lời nhắc được đặt riêng trên từng thiết bị. HealMata chỉ đặt và hủy được lời nhắc trên thiết bị này; máy cũ hoặc đang offline có thể còn lời nhắc đã đặt trước đó.",
+        )}
+      </NoteText>
       <AuthErrorState message={error} />
-      {done ? <NoteText>{tr('Đã hủy các lời nhắc trên thiết bị này. Bật lại hoặc "Cập nhật lời nhắc" để đặt lại.')}</NoteText> : null}
-      <PrimaryButton title="Hủy lời nhắc trên thiết bị này" variant="ghost" loading={busy} disabled={!status || status.scheduledCount === 0} onPress={() => setConfirm(true)} />
+      {done ? (
+        <NoteText>
+          {tr(
+            'Đã hủy các lời nhắc trên thiết bị này. Bật lại hoặc "Cập nhật lời nhắc" để đặt lại.',
+          )}
+        </NoteText>
+      ) : null}
+      <PrimaryButton
+        title="Hủy lời nhắc trên thiết bị này"
+        variant="ghost"
+        loading={busy}
+        disabled={!status || status.scheduledCount === 0}
+        onPress={() => setConfirm(true)}
+      />
       <ConfirmDialog
         visible={confirm}
         title="Hủy lời nhắc trên thiết bị này?"
         message="Các lời nhắc đã đặt sẽ bị xóa khỏi thiết bị. Lịch thuốc và các ghi nhận không thay đổi."
         onRequestClose={() => setConfirm(false)}
         actions={[
-          { title: 'Hủy lời nhắc', variant: 'danger', onPress: onCancel },
-          { title: 'Quay lại', variant: 'secondary', onPress: () => setConfirm(false) },
+          { title: "Hủy lời nhắc", variant: "danger", onPress: onCancel },
+          {
+            title: "Quay lại",
+            variant: "secondary",
+            onPress: () => setConfirm(false),
+          },
         ]}
       />
     </ScreenContainer>
@@ -61,6 +99,11 @@ export function ReminderDevicesScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
-  list: { padding: 0, overflow: 'hidden' },
-  heading: { ...typography.heading, color: colors.textPrimary, padding: spacing.md, paddingBottom: spacing.sm },
+  list: { padding: 0, overflow: "hidden" },
+  heading: {
+    ...typography.heading,
+    color: colors.textPrimary,
+    padding: spacing.md,
+    paddingBottom: spacing.sm,
+  },
 });

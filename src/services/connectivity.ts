@@ -1,6 +1,6 @@
-import { create } from 'zustand';
-import { AUTH_USE_MOCK } from '../features/auth/utils/demoConfig';
-import { apiClient } from './apiClient';
+import { create } from "zustand";
+import { AUTH_USE_MOCK } from "@features/auth/utils/demoConfig";
+import { apiClient } from "@services/apiClient";
 
 type ConnectivityState = {
   /** Kết nối theo kết quả gọi mạng gần nhất (mặc định coi là có mạng). */
@@ -28,7 +28,7 @@ export const useConnectivityStore = create<ConnectivityState>((set, get) => ({
       return true;
     }
     try {
-      await apiClient.get<unknown>('/auth/health', { timeoutMs: 8000 });
+      await apiClient.get<unknown>("/auth/health", { timeoutMs: 8000 });
       return true; // apiClient đã báo online qua listener
     } catch {
       return !get().isOffline();
@@ -37,4 +37,6 @@ export const useConnectivityStore = create<ConnectivityState>((set, get) => ({
 }));
 
 // Mọi lần gọi mạng tự cập nhật trạng thái kết nối.
-apiClient.setConnectivityListener((online) => useConnectivityStore.getState().setOnline(online));
+apiClient.setConnectivityListener((online) =>
+  useConnectivityStore.getState().setOnline(online),
+);

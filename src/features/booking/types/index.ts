@@ -1,1 +1,1 @@
-export * from './bookingTypes';
+export * from '@features/booking/types/bookingTypes';

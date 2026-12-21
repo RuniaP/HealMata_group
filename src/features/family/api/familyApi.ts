@@ -1,5 +1,5 @@
-import { apiClient, createIdempotencyKey, type RequestOptions } from '../../../services/apiClient';
-import { tokenStorageService } from '../../auth/services/tokenStorageService';
+import { apiClient, createIdempotencyKey, type RequestOptions } from '@services/apiClient';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
 import type {
   AccessGrantDto,
   CreateInvitationRequest,
@@ -8,7 +8,7 @@ import type {
   InvitationListResponse,
   ReduceGrantRequest,
   VersionedRequest,
-} from '../types';
+} from '@features/family/types';
 
 export type FamilyApi = {
   listOutgoingGrants: (profileId: string) => Promise<GrantListResponse>;

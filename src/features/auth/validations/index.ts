@@ -1,1 +1,1 @@
-export * from './authValidators';
+export * from '@features/auth/validations/authValidators';

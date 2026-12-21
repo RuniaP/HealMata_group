@@ -1,5 +1,5 @@
 // Theo BA-VAL-001 Validation Matrix.
-import { GROUP_BACKEND } from '../utils/demoConfig';
+import { GROUP_BACKEND } from '@features/auth/utils/demoConfig';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

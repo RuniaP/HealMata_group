@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { Keyboard } from 'react-native';
-import { useNavigation, type NavigationProp } from '@react-navigation/native';
-import type { AppStackParamList, MainTabParamList } from '../types';
-import { AppTabBar } from './AppTabBar';
+import React, { useEffect, useState } from "react";
+import { Keyboard } from "react-native";
+import { useNavigation, type NavigationProp } from "@react-navigation/native";
+import type { AppStackParamList, MainTabParamList } from "@app_types/index";
+import { AppTabBar } from "@components/AppTabBar";
 
 /** Thanh tab hiện ở màn phụ (màn nằm trong AppStack, trên MainTabs). */
 export function StackTabBar({ tab }: { tab: keyof MainTabParamList }) {
@@ -10,8 +10,12 @@ export function StackTabBar({ tab }: { tab: keyof MainTabParamList }) {
   const [keyboard, setKeyboard] = useState(false);
 
   useEffect(() => {
-    const show = Keyboard.addListener('keyboardDidShow', () => setKeyboard(true));
-    const hide = Keyboard.addListener('keyboardDidHide', () => setKeyboard(false));
+    const show = Keyboard.addListener("keyboardDidShow", () =>
+      setKeyboard(true),
+    );
+    const hide = Keyboard.addListener("keyboardDidHide", () =>
+      setKeyboard(false),
+    );
     return () => {
       show.remove();
       hide.remove();
@@ -19,5 +23,10 @@ export function StackTabBar({ tab }: { tab: keyof MainTabParamList }) {
   }, []);
 
   if (keyboard) return null;
-  return <AppTabBar activeRoute={tab} onSelect={(name) => navigation.navigate('MainTabs', { screen: name })} />;
+  return (
+    <AppTabBar
+      activeRoute={tab}
+      onSelect={(name) => navigation.navigate("MainTabs", { screen: name })}
+    />
+  );
 }

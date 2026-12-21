@@ -1,1 +1,1 @@
-export * from './useSyncBootstrap';
+export * from '@features/sync/hooks/useSyncBootstrap';

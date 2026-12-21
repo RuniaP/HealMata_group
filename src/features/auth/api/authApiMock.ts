@@ -1,9 +1,9 @@
 import * as SecureStore from 'expo-secure-store';
-import { ApiError } from '../../../services/apiClient';
-import { tokenStorageService } from '../services/tokenStorageService';
-import type { AccountDto, NextStep, ProfileDto, SessionResponse } from '../types';
-import { DEMO_ACCOUNT, DEMO_VERIFICATION_CODE } from '../utils/demoConfig';
-import type { AuthApi } from './authApi';
+import { ApiError } from '@services/apiClient';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
+import type { AccountDto, NextStep, ProfileDto, SessionResponse } from '@features/auth/types';
+import { DEMO_ACCOUNT, DEMO_VERIFICATION_CODE } from '@features/auth/utils/demoConfig';
+import type { AuthApi } from '@features/auth/api/authApi';
 
 // API giả lập có cùng hình dạng với Backend Handoff, dùng khi chưa có backend (AUTH_USE_MOCK = true).
 export const MOCK_DELAY_MS = 400;

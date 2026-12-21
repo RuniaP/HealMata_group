@@ -1,9 +1,13 @@
-import { useTranslation } from '../i18n/language';
-import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, spacing, typography } from '../theme';
+import { useTranslation } from "@i18n/language";
+import React from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { colors, spacing, typography } from "@theme/index";
 
-type Props = { title: string; actionLabel?: string; onActionPress?: () => void };
+type Props = {
+  title: string;
+  actionLabel?: string;
+  onActionPress?: () => void;
+};
 
 export function SectionHeading({ title, actionLabel, onActionPress }: Props) {
   const tr = useTranslation();
@@ -23,9 +27,9 @@ export function SectionHeading({ title, actionLabel, onActionPress }: Props) {
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     marginTop: spacing.md,
     marginBottom: spacing.smMd,
   },

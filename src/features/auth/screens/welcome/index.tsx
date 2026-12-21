@@ -1,1 +1,1 @@
-export * from './WelcomeScreen';
+export * from '@features/auth/screens/welcome/WelcomeScreen';

@@ -1,1 +1,1 @@
-export * from './CareTimelineScreen';
+export * from '@features/care/screens/timeline/CareTimelineScreen';

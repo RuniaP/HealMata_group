@@ -1,17 +1,36 @@
-import { useTranslation } from '../../../../i18n/language';
-import React, { useRef, useState } from 'react';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Card, HelpHeaderButton, NoteText, PrimaryButton, ScreenContainer, SummaryList } from '../../../../components';
-import { createIdempotencyKey } from '../../../../services/apiClient';
-import type { AppStackParamList } from '../../../../types';
-import { todayDateString, zonedDateTimeToIso } from '../../../../utils/dateTime';
-import { AuthErrorState } from '../../../auth/components';
-import { queuedWrite } from '../../../sync/services/queuedWrite';
-import { useActiveProfile, useCurrentUser, useSubjectAccess } from '../../../auth';
-import { healthService } from '../../services';
-import { metricMeta, normalizeMeasureValue, sourceLabel, toHealthErrorMessage } from '../../utils';
+import { useTranslation } from "@i18n/language";
+import React, { useRef, useState } from "react";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import {
+  Card,
+  HelpHeaderButton,
+  NoteText,
+  PrimaryButton,
+  ScreenContainer,
+  SummaryList,
+} from "@components/index";
+import { createIdempotencyKey } from "@services/apiClient";
+import type { AppStackParamList } from "@app_types/index";
+import {
+  todayDateString,
+  zonedDateTimeToIso,
+} from "@utils/dateTime";
+import { AuthErrorState } from "@features/auth/components";
+import { queuedWrite } from "@features/sync/services/queuedWrite";
+import {
+  useActiveProfile,
+  useCurrentUser,
+  useSubjectAccess,
+} from "@features/auth";
+import { healthService } from "@features/health/services";
+import {
+  metricMeta,
+  normalizeMeasureValue,
+  sourceLabel,
+  toHealthErrorMessage,
+} from "@features/health/utils";
 
-type Props = NativeStackScreenProps<AppStackParamList, 'HealthReview'>;
+type Props = NativeStackScreenProps<AppStackParamList, "HealthReview">;
 
 /** Xem lại số đo trước khi lưu (prototype HM-SCR-15 review). */
 export function HealthReviewScreen({ navigation, route }: Props) {
@@ -21,7 +40,7 @@ export function HealthReviewScreen({ navigation, route }: Props) {
   const access = useSubjectAccess();
   const user = useCurrentUser();
   const meta = metricMeta(draft.metric);
-  const tz = profile?.timezone ?? 'Asia/Ho_Chi_Minh';
+  const tz = profile?.timezone ?? "Asia/Ho_Chi_Minh";
   const key = useRef(createIdempotencyKey());
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -33,22 +52,33 @@ export function HealthReviewScreen({ navigation, route }: Props) {
     setError(null);
     try {
       const request = {
-        kind: 'MEASUREMENT' as const,
+        kind: "MEASUREMENT" as const,
         metric: draft.metric,
         value,
         unit: meta.unit,
         measured_at: zonedDateTimeToIso(todayDateString(), draft.time, tz),
         source: draft.source,
       };
-      const send = () => healthService.createRecord(profile.profileId, request, key.current);
+      const send = () =>
+        healthService.createRecord(profile.profileId, request, key.current);
       // Hồ sơ của mình: mất mạng thì lưu trên máy chờ đồng bộ; hồ sơ được chia sẻ (nhập hộ) gửi trực tiếp.
       if (access.isShared) {
         await send();
-        navigation.navigate('MainTabs', { screen: 'Health' }); // về Lịch sử sức khỏe (tự tải lại khi focus)
+        navigation.navigate("MainTabs", { screen: "Health" }); // về Lịch sử sức khỏe (tự tải lại khi focus)
       } else {
-        const r = await queuedWrite({ id: key.current, profileId: profile.profileId, kind: 'HEALTH_RECORD', dedupeKey: `health:${key.current}`, payload: { request } }, send);
-        if (r.status === 'QUEUED') navigation.navigate('Sync'); // đã lưu trên máy, xem thao tác chờ gửi
-        else navigation.navigate('MainTabs', { screen: 'Health' });
+        const r = await queuedWrite(
+          {
+            id: key.current,
+            profileId: profile.profileId,
+            kind: "HEALTH_RECORD",
+            dedupeKey: `health:${key.current}`,
+            payload: { request },
+          },
+          send,
+        );
+        if (r.status === "QUEUED")
+          navigation.navigate("Sync"); // đã lưu trên máy, xem thao tác chờ gửi
+        else navigation.navigate("MainTabs", { screen: "Health" });
       }
     } catch (e) {
       setError(toHealthErrorMessage(e, true));
@@ -57,22 +87,34 @@ export function HealthReviewScreen({ navigation, route }: Props) {
   };
 
   return (
-    <ScreenContainer tab="Health" title="Xem lại dữ liệu" onBack={() => navigation.goBack()} headerRight={<HelpHeaderButton />}>
+    <ScreenContainer
+      tab="Health"
+      title="Xem lại dữ liệu"
+      onBack={() => navigation.goBack()}
+      headerRight={<HelpHeaderButton />}
+    >
       <Card>
-        <NoteText>{tr('Chỉ lưu sau khi bạn xác nhận. Đây là thông tin bạn tự nhập.')}</NoteText>
+        <NoteText>
+          {tr("Chỉ lưu sau khi bạn xác nhận. Đây là thông tin bạn tự nhập.")}
+        </NoteText>
         <SummaryList
           rows={[
-            ['Dữ liệu của', profile?.displayName ?? ''],
-            ['Loại', meta.label],
-            ['Giá trị', `${value} ${meta.unit}`],
-            ['Thời điểm', draft.time],
-            ['Nguồn', sourceLabel(draft.source)],
-            ['Người thao tác', user?.fullName ?? ''],
+            ["Dữ liệu của", profile?.displayName ?? ""],
+            ["Loại", meta.label],
+            ["Giá trị", `${value} ${meta.unit}`],
+            ["Thời điểm", draft.time],
+            ["Nguồn", sourceLabel(draft.source)],
+            ["Người thao tác", user?.fullName ?? ""],
           ]}
         />
         <AuthErrorState message={error} />
         <PrimaryButton title="Xác nhận lưu" onPress={onSave} loading={saving} />
-        <PrimaryButton title="Quay lại" variant="ghost" disabled={saving} onPress={() => navigation.goBack()} />
+        <PrimaryButton
+          title="Quay lại"
+          variant="ghost"
+          disabled={saving}
+          onPress={() => navigation.goBack()}
+        />
       </Card>
     </ScreenContainer>
   );

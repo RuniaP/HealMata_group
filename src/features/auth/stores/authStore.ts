@@ -1,7 +1,12 @@
-import { create } from 'zustand';
-import { GROUP_BACKEND } from '../utils/demoConfig';
-import { setActorId, setActorName } from '../../../utils/actorContext';
-import { authService, profilePreferenceService, sessionService, type AuthFlowResult } from '../services';
+import { create } from "zustand";
+import { GROUP_BACKEND } from "@features/auth/utils/demoConfig";
+import { setActorId, setActorName } from "@utils/actorContext";
+import {
+  authService,
+  profilePreferenceService,
+  sessionService,
+  type AuthFlowResult,
+} from "@features/auth/services";
 import type {
   AuthOutcome,
   AuthProfile,
@@ -12,9 +17,12 @@ import type {
   IdentityLinkRequest,
   LoginRequest,
   RegistrationRequest,
-} from '../types';
-import { toAuthErrorMessage, type AuthErrorContext } from '../utils/authErrorMapper';
-import { profileFromDto } from '../utils/sessionMapper';
+} from "@features/auth/types";
+import {
+  toAuthErrorMessage,
+  type AuthErrorContext,
+} from "@features/auth/utils/authErrorMapper";
+import { profileFromDto } from "@features/auth/utils/sessionMapper";
 
 // ASR-005/006: store KHÔNG lưu password hay mã xác minh.
 type AuthData = {
@@ -33,7 +41,10 @@ type AuthActions = {
   confirmEmail: (body: EmailVerificationConfirmRequest) => Promise<AuthOutcome>;
   linkIdentity: (body: IdentityLinkRequest) => Promise<AuthOutcome>;
   /** Tạo hồ sơ (lần đầu hoặc hồ sơ thêm). */
-  createProfile: (body: CreateProfileRequest, options?: { activate?: boolean }) => Promise<string | null>;
+  createProfile: (
+    body: CreateProfileRequest,
+    options?: { activate?: boolean },
+  ) => Promise<string | null>;
   /** Đổi hồ sơ đang xem (Flow 03). */
   setActiveProfile: (profileId: string) => void;
   /** Cập nhật danh sách hồ sơ được chia sẻ (từ grant chiều đến). */
@@ -64,28 +75,42 @@ export const useAuthStore = create<AuthStore>((set, get) => {
   const commit = (patch: Partial<AuthData>) =>
     set((s) => {
       const authState = patch.authState ?? s.authState;
-      return { ...patch, isAuthenticated: authState === 'AUTHENTICATED' };
+      return { ...patch, isAuthenticated: authState === "AUTHENTICATED" };
     });
 
-  const authenticate = async (run: () => Promise<AuthFlowResult>, context: AuthErrorContext): Promise<AuthOutcome> => {
-    if (get().authState === 'AUTHENTICATING') return 'FAILED'; // chặn bấm lặp
-    commit({ authState: 'AUTHENTICATING', isLoading: true, error: null });
+  const authenticate = async (
+    run: () => Promise<AuthFlowResult>,
+    context: AuthErrorContext,
+  ): Promise<AuthOutcome> => {
+    if (get().authState === "AUTHENTICATING") return "FAILED"; // chặn bấm lặp
+    commit({ authState: "AUTHENTICATING", isLoading: true, error: null });
     try {
       const result = await run();
-      if (result.status === 'VERIFY_EMAIL' || result.status === 'EMAIL_VERIFIED') {
-        commit({ ...signedOut('UNAUTHENTICATED'), error: null });
+      if (
+        result.status === "VERIFY_EMAIL" ||
+        result.status === "EMAIL_VERIFIED"
+      ) {
+        commit({ ...signedOut("UNAUTHENTICATED"), error: null });
         return result.status;
       }
-      commit({ authState: 'AUTHENTICATED', currentUser: result.user, isLoading: false, error: null });
-      return 'AUTHENTICATED';
+      commit({
+        authState: "AUTHENTICATED",
+        currentUser: result.user,
+        isLoading: false,
+        error: null,
+      });
+      return "AUTHENTICATED";
     } catch (e) {
-      commit({ ...signedOut('UNAUTHENTICATED'), error: toAuthErrorMessage(e, context) });
-      return 'FAILED';
+      commit({
+        ...signedOut("UNAUTHENTICATED"),
+        error: toAuthErrorMessage(e, context),
+      });
+      return "FAILED";
     }
   };
 
   return {
-    authState: 'UNKNOWN',
+    authState: "UNKNOWN",
     currentUser: null,
     isAuthenticated: false,
     isLoading: false,
@@ -94,13 +119,18 @@ export const useAuthStore = create<AuthStore>((set, get) => {
     checkSession: () => {
       if (checkSessionPromise) return checkSessionPromise;
       checkSessionPromise = (async () => {
-        commit({ authState: 'CHECKING_SESSION', isLoading: true, error: null });
+        commit({ authState: "CHECKING_SESSION", isLoading: true, error: null });
         try {
           const user = await sessionService.restoreSession();
-          if (user) commit({ authState: 'AUTHENTICATED', currentUser: user, isLoading: false });
-          else commit(signedOut('UNAUTHENTICATED'));
+          if (user)
+            commit({
+              authState: "AUTHENTICATED",
+              currentUser: user,
+              isLoading: false,
+            });
+          else commit(signedOut("UNAUTHENTICATED"));
         } catch {
-          commit(signedOut('UNAUTHENTICATED'));
+          commit(signedOut("UNAUTHENTICATED"));
         } finally {
           checkSessionPromise = null;
         }
@@ -108,10 +138,13 @@ export const useAuthStore = create<AuthStore>((set, get) => {
       return checkSessionPromise;
     },
 
-    login: (body) => authenticate(() => authService.login(body), 'login'),
-    register: (body) => authenticate(() => authService.register(body), 'register'),
-    confirmEmail: (body) => authenticate(() => authService.confirmEmail(body), 'verifyEmail'),
-    linkIdentity: (body) => authenticate(() => authService.linkIdentity(body), 'link'),
+    login: (body) => authenticate(() => authService.login(body), "login"),
+    register: (body) =>
+      authenticate(() => authService.register(body), "register"),
+    confirmEmail: (body) =>
+      authenticate(() => authService.confirmEmail(body), "verifyEmail"),
+    linkIdentity: (body) =>
+      authenticate(() => authService.linkIdentity(body), "link"),
 
     createProfile: async (body, options) => {
       const user = get().currentUser;
@@ -124,13 +157,20 @@ export const useAuthStore = create<AuthStore>((set, get) => {
         set({
           currentUser: {
             ...user,
-            fullName: isFirst && !user.fullName ? profile.displayName : user.fullName,
+            fullName:
+              isFirst && !user.fullName ? profile.displayName : user.fullName,
             firstSetupCompleted: true,
             profiles: [...user.profiles, profile],
-            activeProfileId: activate ? profile.profileId : user.activeProfileId,
+            activeProfileId: activate
+              ? profile.profileId
+              : user.activeProfileId,
           },
         });
-        if (activate) void profilePreferenceService.setActiveProfileId(user.accountId, profile.profileId);
+        if (activate)
+          void profilePreferenceService.setActiveProfileId(
+            user.accountId,
+            profile.profileId,
+          );
         return null;
       } catch (e) {
         return toAuthErrorMessage(e);
@@ -141,9 +181,17 @@ export const useAuthStore = create<AuthStore>((set, get) => {
       const user = get().currentUser;
       if (!user || user.activeProfileId === profileId) return;
       const own = user.profiles.some((p) => p.profileId === profileId);
-      if (!own && !(user.sharedProfiles ?? []).some((p) => p.profileId === profileId)) return;
+      if (
+        !own &&
+        !(user.sharedProfiles ?? []).some((p) => p.profileId === profileId)
+      )
+        return;
       set({ currentUser: { ...user, activeProfileId: profileId } });
-      if (own) void profilePreferenceService.setActiveProfileId(user.accountId, profileId);
+      if (own)
+        void profilePreferenceService.setActiveProfileId(
+          user.accountId,
+          profileId,
+        );
     },
 
     setSharedProfiles: (list) => {
@@ -152,11 +200,22 @@ export const useAuthStore = create<AuthStore>((set, get) => {
       const user = get().currentUser;
       if (!user) return;
       const active = user.activeProfileId;
-      const previous = (user.sharedProfiles ?? []).find((p) => p.profileId === active);
+      const previous = (user.sharedProfiles ?? []).find(
+        (p) => p.profileId === active,
+      );
       const next = [...list];
       if (previous?.access && !list.some((p) => p.profileId === active)) {
-        const none = { schedule: false, medicine: false, health: false, write: false, edit: false };
-        next.push({ ...previous, access: { ...previous.access, scopes: none, active: false } });
+        const none = {
+          schedule: false,
+          medicine: false,
+          health: false,
+          write: false,
+          edit: false,
+        };
+        next.push({
+          ...previous,
+          access: { ...previous.access, scopes: none, active: false },
+        });
       }
       set({ currentUser: { ...user, sharedProfiles: next } });
     },
@@ -166,22 +225,24 @@ export const useAuthStore = create<AuthStore>((set, get) => {
         await authService.logout();
       } finally {
         // ASR-002: xóa user, token và lỗi
-        commit({ ...signedOut('UNAUTHENTICATED'), error: null });
+        commit({ ...signedOut("UNAUTHENTICATED"), error: null });
       }
     },
 
     setSessionExpired: async () => {
-      if (get().authState !== 'AUTHENTICATED') return; // chỉ AUTHENTICATED → SESSION_EXPIRED
-      commit({ ...signedOut('SESSION_EXPIRED'), error: null }); // đổi state ngay để UI hiện popup
+      if (get().authState !== "AUTHENTICATED") return; // chỉ AUTHENTICATED → SESSION_EXPIRED
+      commit({ ...signedOut("SESSION_EXPIRED"), error: null }); // đổi state ngay để UI hiện popup
       await sessionService.clearSession();
     },
 
     acknowledgeSessionExpired: () => {
-      if (get().authState === 'SESSION_EXPIRED') commit({ authState: 'UNAUTHENTICATED', error: null });
+      if (get().authState === "SESSION_EXPIRED")
+        commit({ authState: "UNAUTHENTICATED", error: null });
     },
 
     setCurrentUser: (currentUser) => set({ currentUser }),
-    clearAuthState: () => commit({ ...signedOut('UNAUTHENTICATED'), error: null }),
+    clearAuthState: () =>
+      commit({ ...signedOut("UNAUTHENTICATED"), error: null }),
     clearError: () => set({ error: null }),
   };
 });

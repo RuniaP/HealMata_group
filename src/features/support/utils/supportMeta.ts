@@ -1,5 +1,5 @@
-import { formatDateInZone, formatTimeInZone } from '../../../utils/dateTime';
-import type { CaseCategory, CaseDto, CaseEvent, CaseMeasure, CaseStatus } from '../types';
+import { formatDateInZone, formatTimeInZone } from '@utils/dateTime';
+import type { CaseCategory, CaseDto, CaseEvent, CaseMeasure, CaseStatus } from '@features/support/types';
 
 const TZ = 'Asia/Ho_Chi_Minh';
 export const MAX_TEXT_LENGTH = 2000;

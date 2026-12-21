@@ -1,6 +1,6 @@
-import type { DoseHistoryItem, ScheduleDto } from '../../medication/types';
-import type { HealthRecordDto } from '../../health/types';
-import type { ExportScope, ExportSnapshot } from '../types';
+import type { DoseHistoryItem, ScheduleDto } from '@features/medication/types';
+import type { HealthRecordDto } from '@features/health/types';
+import type { ExportScope, ExportSnapshot } from '@features/account/types';
 
 export type ExportDeps = {
   listSchedules: (profileId: string) => Promise<ScheduleDto[]>;

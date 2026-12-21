@@ -1,4 +1,4 @@
-import type { HealthMetric } from '../types';
+import type { HealthMetric } from '@features/health/types';
 
 export function validateMeasureValue(metric: HealthMetric, raw: string): string | null {
   const value = raw.trim();

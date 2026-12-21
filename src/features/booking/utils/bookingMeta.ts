@@ -1,6 +1,6 @@
-import { addDays, formatDateInZone, formatTimeInZone, zonedDateTimeToIso } from '../../../utils/dateTime';
-import { formatVnd } from '../../plus/utils/plusMeta';
-import type { BookingDto, BookingPolicyDto, BookingStatus, DoctorDto, QuoteDto, RefundDto, RefundStatus } from '../types';
+import { addDays, formatDateInZone, formatTimeInZone, zonedDateTimeToIso } from '@utils/dateTime';
+import { formatVnd } from '@features/plus/utils/plusMeta';
+import type { BookingDto, BookingPolicyDto, BookingStatus, DoctorDto, QuoteDto, RefundDto, RefundStatus } from '@features/booking/types';
 
 export const BOOKING_TZ = 'Asia/Ho_Chi_Minh';
 /** Khung giờ tư vấn 30 phút (giờ Việt Nam, UTC+7). */

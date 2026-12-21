@@ -1,7 +1,7 @@
 // Flow 09 của back-end nhóm (s38): tra cứu kết quả một thao tác theo Idempotency-Key trước khi gửi lại.
-import { ApiError, apiClient } from '../../../services/apiClient';
-import { tokenStorageService } from '../../auth/services/tokenStorageService';
-import type { QueuedOp } from '../types';
+import { ApiError, apiClient } from '@services/apiClient';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
+import type { QueuedOp } from '@features/sync/types';
 
 export type OperationLookup = 'DONE' | 'NOT_FOUND';
 

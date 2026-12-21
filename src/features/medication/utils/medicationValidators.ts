@@ -1,5 +1,5 @@
-import type { MedicationDraft } from '../types';
-import { GROUP_BACKEND } from '../../auth/utils/demoConfig';
+import type { MedicationDraft } from '@features/medication/types';
+import { GROUP_BACKEND } from '@features/auth/utils/demoConfig';
 
 // Theo prototype (HM-SCR-11).
 const isRealDate = (v: string) => {

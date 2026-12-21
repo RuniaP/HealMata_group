@@ -1,1 +1,1 @@
-export * from './reminderTypes';
+export * from '@features/reminders/types/reminderTypes';

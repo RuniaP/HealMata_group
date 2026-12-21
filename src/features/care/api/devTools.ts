@@ -1,6 +1,6 @@
-import { shouldMock } from '../../auth/utils/demoConfig';
-import { performAs, careMock } from './careApiMock';
-import type { CarePerson } from '../types';
+import { shouldMock } from '@features/auth/utils/demoConfig';
+import { performAs, careMock } from '@features/care/api/careApiMock';
+import type { CarePerson } from '@features/care/types';
 
 /** Chỉ thử nghiệm: chạy bản giả lập (mock) và đang dev. */
 export const canSimulateCareOtherSide = () => __DEV__ && shouldMock('care');

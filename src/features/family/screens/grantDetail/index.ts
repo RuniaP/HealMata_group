@@ -1,1 +1,1 @@
-export * from './GrantDetailScreen';
+export * from '@features/family/screens/grantDetail/GrantDetailScreen';

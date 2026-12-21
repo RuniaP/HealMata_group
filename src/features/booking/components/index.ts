@@ -1,1 +1,1 @@
-export * from './DoctorAvatar';
+export * from '@features/booking/components/DoctorAvatar';

@@ -1,8 +1,8 @@
-import { ApiError } from '../../../services/apiClient';
-import { bookingMock } from '../../booking/api/bookingApiMock';
-import type { BookingDto } from '../../booking/types';
-import type { ConsultDocumentDto, PacketDto, PacketScope, SessionDto } from '../types';
-import type { ConsultApi } from './consultApi';
+import { ApiError } from '@services/apiClient';
+import { bookingMock } from '@features/booking/api/bookingApiMock';
+import type { BookingDto } from '@features/booking/types';
+import type { ConsultDocumentDto, PacketDto, PacketScope, SessionDto } from '@features/consult/types';
+import type { ConsultApi } from '@features/consult/api/consultApi';
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 const SCOPES: PacketScope[] = ['MEDICINE', 'HEALTH', 'REPORT'];

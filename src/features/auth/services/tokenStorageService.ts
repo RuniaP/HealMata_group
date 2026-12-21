@@ -1,7 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
-import { GROUP_BACKEND } from '../utils/demoConfig';
-import { API_BASE_URL } from '../../../constants/api';
-import type { AuthToken } from '../types';
+import { GROUP_BACKEND } from '@features/auth/utils/demoConfig';
+import { API_BASE_URL } from '@constants/api';
+import type { AuthToken } from '@features/auth/types';
 
 // Token chỉ được lưu bằng Expo SecureStore (SEC-001).
 const groupSuffix = GROUP_BACKEND ? '_GROUP_' + [...API_BASE_URL].map(c => c.codePointAt(0)!.toString(16)).join('_') : '';

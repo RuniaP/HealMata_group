@@ -1,14 +1,14 @@
 import { create } from 'zustand';
-import { createIdempotencyKey } from '../../../services/apiClient';
-import { todayDateString } from '../../../utils/dateTime';
-import { healthService } from '../../health/services/healthService';
-import { medicationService } from '../../medication/services';
-import { useAuthStore } from '../../auth/stores/authStore';
-import { accessFor } from '../../auth/utils/subjectAccess';
-import { useSyncStore } from '../../sync/stores/syncStore';
-import { shareJsonFile, type ShareFile } from '../services/exportShare';
-import type { ExportJob, ExportScope, ExportSnapshot } from '../types';
-import { buildExportSnapshot, type ExportDeps } from '../utils/exportBuilder';
+import { createIdempotencyKey } from '@services/apiClient';
+import { todayDateString } from '@utils/dateTime';
+import { healthService } from '@features/health/services/healthService';
+import { medicationService } from '@features/medication/services';
+import { useAuthStore } from '@features/auth/stores/authStore';
+import { accessFor } from '@features/auth/utils/subjectAccess';
+import { useSyncStore } from '@features/sync/stores/syncStore';
+import { shareJsonFile, type ShareFile } from '@features/account/services/exportShare';
+import type { ExportJob, ExportScope, ExportSnapshot } from '@features/account/types';
+import { buildExportSnapshot, type ExportDeps } from '@features/account/utils/exportBuilder';
 
 export type ExportContext = { profileId: string; ownerName: string; pendingOps: number };
 

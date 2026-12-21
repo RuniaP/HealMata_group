@@ -1,1 +1,1 @@
-export * from './supportService';
+export * from '@features/support/services/supportService';

@@ -1,1 +1,1 @@
-export * from './DoctorSimulator';
+export * from '@features/consult/components/DoctorSimulator';

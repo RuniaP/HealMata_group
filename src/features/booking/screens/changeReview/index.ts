@@ -1,1 +1,1 @@
-export * from './BookingChangeReviewScreen';
+export * from '@features/booking/screens/changeReview/BookingChangeReviewScreen';

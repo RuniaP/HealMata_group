@@ -1,12 +1,12 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { AppTabBar } from '../components';
-import type { MainTabParamList } from '../types';
-import { AccountScreen } from '../features/account';
-import { FamilyScreen, withAccess } from '../features/family';
-import { HealthScreen } from '../features/health';
-import { MedicationScreen } from '../features/medication';
-import { TodayScreen } from '../features/home';
+import { AppTabBar } from '@components/index';
+import type { MainTabParamList } from '@app_types/index';
+import { AccountScreen } from '@features/account';
+import { FamilyScreen, withAccess } from '@features/family';
+import { HealthScreen } from '@features/health';
+import { MedicationScreen } from '@features/medication';
+import { TodayScreen } from '@features/home';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 

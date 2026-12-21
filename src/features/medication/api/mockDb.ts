@@ -1,4 +1,4 @@
-import type { DoseEventDto, DoseOccurrenceDto, ScheduleDto } from '../types';
+import type { DoseEventDto, DoseOccurrenceDto, ScheduleDto } from '@features/medication/types';
 
 export const MOCK_PROFILE_ID = 'pr_test_mai';
 const TZ_OFFSET_HOURS: Record<string, number> = { 'Asia/Ho_Chi_Minh': 7, 'Asia/Singapore': 8 };

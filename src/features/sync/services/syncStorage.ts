@@ -1,5 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
-import type { QueuedOp } from '../types';
+import type { QueuedOp } from '@features/sync/types';
 
 /** Kho lưu thao tác chờ gửi, tách theo tài khoản. */
 export type SyncStorage = {

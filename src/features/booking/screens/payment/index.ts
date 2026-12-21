@@ -1,1 +1,1 @@
-export * from './BookingPaymentScreen';
+export * from '@features/booking/screens/payment/BookingPaymentScreen';

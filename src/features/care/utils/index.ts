@@ -1,3 +1,3 @@
-export * from './careMeta';
-export * from './careValidators';
-export * from './careErrors';
+export * from '@features/care/utils/careMeta';
+export * from '@features/care/utils/careValidators';
+export * from '@features/care/utils/careErrors';

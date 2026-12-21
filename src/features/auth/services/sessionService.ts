@@ -1,11 +1,11 @@
-import { ApiError, apiClient } from '../../../services/apiClient';
-import { authApi, authApiMock, refreshAccessToken } from '../api';
-import type { AuthUser } from '../types';
-import { AUTH_USE_MOCK, GROUP_BACKEND } from '../utils/demoConfig';
-import { groupAuthApi } from '../api/groupAuthApi';
-import { buildUser } from '../utils/sessionMapper';
-import { profilePreferenceService } from './profilePreferenceService';
-import { tokenStorageService } from './tokenStorageService';
+import { ApiError, apiClient } from '@services/apiClient';
+import { authApi, authApiMock, refreshAccessToken } from '@features/auth/api';
+import type { AuthUser } from '@features/auth/types';
+import { AUTH_USE_MOCK, GROUP_BACKEND } from '@features/auth/utils/demoConfig';
+import { groupAuthApi } from '@features/auth/api/groupAuthApi';
+import { buildUser } from '@features/auth/utils/sessionMapper';
+import { profilePreferenceService } from '@features/auth/services/profilePreferenceService';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
 
 const api = AUTH_USE_MOCK ? authApiMock : GROUP_BACKEND ? groupAuthApi : authApi;
 

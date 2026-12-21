@@ -1,8 +1,8 @@
-import { useTranslation } from '../i18n/language';
-import React from 'react';
-import { StyleSheet, Text } from 'react-native';
-import { useConnectivityStore } from '../services/connectivity';
-import { colors, spacing, typography } from '../theme';
+import { useTranslation } from "@i18n/language";
+import React from "react";
+import { StyleSheet, Text } from "react-native";
+import { useConnectivityStore } from "@services/connectivity";
+import { colors, spacing, typography } from "@theme/index";
 
 /** Banner khi offline (prototype Flow 09): dữ liệu mới có thể chỉ được lưu trên máy. */
 export function OfflineBanner() {
@@ -11,7 +11,7 @@ export function OfflineBanner() {
   if (!offline) return null;
   return (
     <Text style={styles.banner} accessibilityRole="alert">
-      {tr('Bạn đang offline · Dữ liệu mới có thể chỉ được lưu trên máy.')}
+      {tr("Bạn đang offline · Dữ liệu mới có thể chỉ được lưu trên máy.")}
     </Text>
   );
 }
@@ -27,6 +27,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.md,
     marginBottom: spacing.smMd,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
 });

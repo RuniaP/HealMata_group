@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
-import type { AppStackParamList } from '../../../types';
-import { useAuthStore } from '../../auth/stores/authStore';
-import { reminderService } from '../services/reminderService';
-import { useReminderStore } from '../stores/reminderStore';
+import type { AppStackParamList } from '@app_types/index';
+import { useAuthStore } from '@features/auth/stores/authStore';
+import { reminderService } from '@features/reminders/services/reminderService';
+import { useReminderStore } from '@features/reminders/stores/reminderStore';
 
 export function useReminderBootstrap() {
   const navigation = useNavigation<NavigationProp<AppStackParamList>>();

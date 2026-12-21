@@ -1,5 +1,5 @@
-import type { ReportDto } from '../types';
-import { R, coverageLabel, cooccurrenceText, dailySymptomText, fatigueDaysText, fmt, overviewText, periodLabel, rangeLabel, sleepAverageText, sleepComparison, symptomDaysText } from './reportText';
+import type { ReportDto } from '@features/reports/types';
+import { R, coverageLabel, cooccurrenceText, dailySymptomText, fatigueDaysText, fmt, overviewText, periodLabel, rangeLabel, sleepAverageText, sleepComparison, symptomDaysText } from '@features/reports/utils/reportText';
 
 /** Bản văn bản của báo cáo để đưa ra ngoài app (khay chia sẻ). */
 export function buildReportText(report: ReportDto): string {

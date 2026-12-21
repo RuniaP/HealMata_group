@@ -1,1 +1,1 @@
-export * from './PlusManageScreen';
+export * from '@features/plus/screens/manage/PlusManageScreen';

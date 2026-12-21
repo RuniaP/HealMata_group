@@ -1,1 +1,1 @@
-export * from './FamilyScreen';
+export * from '@features/family/screens/family/FamilyScreen';

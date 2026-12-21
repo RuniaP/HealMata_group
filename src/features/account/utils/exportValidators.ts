@@ -1,4 +1,4 @@
-import { addDays } from '../../../utils/dateTime';
+import { addDays } from '@utils/dateTime';
 
 const isRealDate = (v: string) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;

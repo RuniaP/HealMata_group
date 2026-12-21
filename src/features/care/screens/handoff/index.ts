@@ -1,1 +1,1 @@
-export * from './CareHandoffScreen';
+export * from '@features/care/screens/handoff/CareHandoffScreen';

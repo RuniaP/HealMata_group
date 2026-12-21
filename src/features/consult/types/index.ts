@@ -1,1 +1,1 @@
-export * from './consultTypes';
+export * from '@features/consult/types/consultTypes';

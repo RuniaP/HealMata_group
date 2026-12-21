@@ -1,8 +1,8 @@
-import { useTranslation } from '../i18n/language';
-import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { colors, radius, sizes, spacing, typography } from '../theme';
+import { useTranslation } from "@i18n/language";
+import React from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { colors, radius, sizes, spacing, typography } from "@theme/index";
 
 type Props = {
   /** Số hiển thị lớn (ví dụ số lần ghi nhận). */
@@ -18,13 +18,19 @@ export function StatTile({ value, icon, label, onPress }: Props) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={value !== undefined ? `${value} ${tr(label)}` : tr(label)}
+      accessibilityLabel={
+        value !== undefined ? `${value} ${tr(label)}` : tr(label)
+      }
       onPress={onPress}
       style={({ pressed }) => [styles.tile, pressed && styles.pressed]}
     >
       <View style={styles.top}>
         {icon ? (
-          <Ionicons name={icon} size={sizes.icon.lg} color={colors.primaryDark} />
+          <Ionicons
+            name={icon}
+            size={sizes.icon.lg}
+            color={colors.primaryDark}
+          />
         ) : (
           <Text style={styles.value}>{value}</Text>
         )}
@@ -38,8 +44,8 @@ const styles = StyleSheet.create({
   tile: {
     flex: 1,
     minHeight: 96,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     gap: spacing.xs,
     padding: spacing.sm,
     borderRadius: radius.md,
@@ -48,7 +54,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   pressed: { backgroundColor: colors.mint },
-  top: { height: 34, alignItems: 'center', justifyContent: 'center' },
+  top: { height: 34, alignItems: "center", justifyContent: "center" },
   value: { ...typography.hero, color: colors.primaryDark },
-  label: { ...typography.caption, color: colors.textSecondary, textAlign: 'center' },
+  label: {
+    ...typography.caption,
+    color: colors.textSecondary,
+    textAlign: "center",
+  },
 });

@@ -1,4 +1,4 @@
-import type { ReportDto } from '../types';
+import type { ReportDto } from '@features/reports/types';
 
 /** Lời văn của báo cáo (theo prototype). */
 export const R = {

@@ -1,4 +1,4 @@
-import type { QueuedOp, QueuedOpKind, QueuedOpStatus } from '../types';
+import type { QueuedOp, QueuedOpKind, QueuedOpStatus } from '@features/sync/types';
 
 export const OP_LABEL: Record<QueuedOpKind, string> = { DOSE_CONFIRM: 'Ghi nhận thuốc', HEALTH_RECORD: 'Ghi nhận sức khỏe', CARE_COMPLETE: 'Hoàn tất việc chăm sóc' };
 export const OP_STATUS_LABEL: Record<QueuedOpStatus, string> = { QUEUED: 'Chờ gửi', CONFLICT: 'Cần xem lại', FAILED: 'Không gửi được' };

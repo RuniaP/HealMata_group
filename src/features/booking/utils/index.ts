@@ -1,2 +1,2 @@
-export * from './bookingMeta';
-export * from './bookingErrors';
+export * from '@features/booking/utils/bookingMeta';
+export * from '@features/booking/utils/bookingErrors';

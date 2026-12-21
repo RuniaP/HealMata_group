@@ -1,8 +1,8 @@
-import type { ScheduleDto } from '../../medication/types';
-import { ReminderError, type PermissionState, type ReminderPlanResult, type ReminderStatus } from '../types';
-import { PLAN_STALE_AFTER_MS, REMINDER_CONTENT, REMINDER_HORIZON_DAYS, planReminders } from '../utils/reminderPlan';
-import type { NotificationPort } from './notificationPort';
-import type { ReminderPreferenceStore } from './reminderPreferenceService';
+import type { ScheduleDto } from '@features/medication/types';
+import { ReminderError, type PermissionState, type ReminderPlanResult, type ReminderStatus } from '@features/reminders/types';
+import { PLAN_STALE_AFTER_MS, REMINDER_CONTENT, REMINDER_HORIZON_DAYS, planReminders } from '@features/reminders/utils/reminderPlan';
+import type { NotificationPort } from '@features/reminders/services/notificationPort';
+import type { ReminderPreferenceStore } from '@features/reminders/services/reminderPreferenceService';
 
 export type ReminderDeps = {
   port: NotificationPort;

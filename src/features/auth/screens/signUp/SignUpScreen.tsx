@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { AuthInput, CheckboxRow, PasswordInput, PrimaryButton, ScreenContainer } from '../../../../components';
-import type { AuthStackParamList } from '../../../../types';
-import { AuthErrorState, TermsModal } from '../../components';
-import { useAuthForm } from '../../hooks';
-import { useAuthStore } from '../../stores';
+import { AuthInput, CheckboxRow, PasswordInput, PrimaryButton, ScreenContainer } from '@components/index';
+import type { AuthStackParamList } from '@app_types/index';
+import { AuthErrorState, TermsModal } from '@features/auth/components';
+import { useAuthForm } from '@features/auth/hooks';
+import { useAuthStore } from '@features/auth/stores';
 import {
   normalizeEmail,
   TERMS_ERROR,
@@ -12,7 +12,7 @@ import {
   validateEmail,
   validateName,
   validateNewPassword,
-} from '../../validations';
+} from '@features/auth/validations';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'SignUp'>;
 const FIELDS = ['name', 'email', 'password', 'confirm'] as const;

@@ -1,10 +1,10 @@
 import { useCallback, useRef, useState } from 'react';
-import { createIdempotencyKey } from '../../../services/apiClient';
-import { useFocusResource } from '../../../hooks/useFocusResource';
-import { useActiveProfile } from '../../auth';
-import { careService } from '../services/careService';
-import type { CareTaskDto } from '../types';
-import { toCareErrorMessage } from '../utils/careErrors';
+import { createIdempotencyKey } from '@services/apiClient';
+import { useFocusResource } from '@hooks/useFocusResource';
+import { useActiveProfile } from '@features/auth';
+import { careService } from '@features/care/services/careService';
+import type { CareTaskDto } from '@features/care/types';
+import { toCareErrorMessage } from '@features/care/utils/careErrors';
 
 /** Một việc chăm sóc của hồ sơ đang xem: tải lại khi vào màn, và chạy một lệnh ghi (nhận, từ chối, hoàn tất, bàn giao...). */
 export function useCareTask(taskId: string) {

@@ -1,7 +1,7 @@
-import { create } from 'zustand';
-import { useAuthStore } from '../../auth/stores/authStore';
-import { syncService } from '../services/syncService';
-import type { QueuedOp, SyncReport } from '../types';
+import { create } from "zustand";
+import { useAuthStore } from "@features/auth/stores/authStore";
+import { syncService } from "@features/sync/services/syncService";
+import type { QueuedOp, SyncReport } from "@features/sync/types";
 
 type SyncState = {
   /** Thao tác chờ của tài khoản đang đăng nhập (tài khoản khác không hiện ở đây). */

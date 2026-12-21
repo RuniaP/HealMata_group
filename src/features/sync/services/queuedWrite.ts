@@ -1,9 +1,9 @@
-import { ApiError } from '../../../services/apiClient';
-import { useAuthStore } from '../../auth/stores/authStore';
-import { QueueFullError } from './createSyncService';
-import { syncService } from './syncService';
-import { useSyncStore } from '../stores/syncStore';
-import type { NewQueuedOp, SubmitResult } from '../types';
+import { ApiError } from '@services/apiClient';
+import { useAuthStore } from '@features/auth/stores/authStore';
+import { QueueFullError } from '@features/sync/services/createSyncService';
+import { syncService } from '@features/sync/services/syncService';
+import { useSyncStore } from '@features/sync/stores/syncStore';
+import type { NewQueuedOp, SubmitResult } from '@features/sync/types';
 
 /** Ghi dữ liệu có hỗ trợ offline: gửi ngay nếu có mạng, mất mạng thì lưu trên máy chờ đồng bộ. */
 export async function queuedWrite<T>(op: Omit<NewQueuedOp, 'accountId'>, send: () => Promise<T>): Promise<SubmitResult<T>> {

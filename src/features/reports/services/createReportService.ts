@@ -1,9 +1,9 @@
-import type { HealthRecordDto } from '../../health/types';
-import type { CreateReportInput, MedicineSummary, ReportAnalysis, ReportDto, ReportRange } from '../types';
-import { addDays } from '../../../utils/dateTime';
-import { analyzeRange, previousSummary, sourceRecordIds } from '../utils/reportAnalysis';
-import { rangeFor } from '../utils/reportPeriods';
-import type { ReportBlobStore } from './reportStorage';
+import type { HealthRecordDto } from '@features/health/types';
+import type { CreateReportInput, MedicineSummary, ReportAnalysis, ReportDto, ReportRange } from '@features/reports/types';
+import { addDays } from '@utils/dateTime';
+import { analyzeRange, previousSummary, sourceRecordIds } from '@features/reports/utils/reportAnalysis';
+import { rangeFor } from '@features/reports/utils/reportPeriods';
+import type { ReportBlobStore } from '@features/reports/services/reportStorage';
 
 export const ANALYZER_VERSION = 'on-device-1';
 /** Số báo cáo tối đa lưu cho mỗi tài khoản (báo cáo cũ nhất bị xóa khi tạo thêm). */

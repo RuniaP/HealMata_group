@@ -1,5 +1,5 @@
 export const images = {
-  logo: require('./images/logo-horizontal.png'),
-  logoMark: require('./images/logo-mark.png'),
-  mascot: require('./images/mascot.png'),
+  logo: require('@assets/images/logo-horizontal.png'),
+  logoMark: require('@assets/images/logo-mark.png'),
+  mascot: require('@assets/images/mascot.png'),
 };

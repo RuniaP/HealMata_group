@@ -1,10 +1,10 @@
-import { LanguageButton } from '../../../../components/LanguageButton';
+import { LanguageButton } from '@components/LanguageButton';
 import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { images } from '../../../../assets';
-import { GradientBackground, LoadingRing } from '../../../../components';
-import { colors, fontFamilies, sizes, spacing } from '../../../../theme';
+import { images } from '@assets/index';
+import { GradientBackground, LoadingRing } from '@components/index';
+import { colors, fontFamilies, sizes, spacing } from '@theme/index';
 
 /** Splash (Figma "Splash screen 1"): logo HealMata ở giữa, vòng loading phía dưới. */
 export function SplashScreen() {

@@ -1,1 +1,1 @@
-export { default as TokenManager } from "./tokenManager";
+export { default as TokenManager } from "@utils/tokenManager";

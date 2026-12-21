@@ -1,1 +1,1 @@
-export * from './LinkAccountScreen';
+export * from '@features/auth/screens/linkAccount/LinkAccountScreen';

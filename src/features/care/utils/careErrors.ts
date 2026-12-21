@@ -1,5 +1,5 @@
-import { ApiError } from '../../../services/apiClient';
-import { toMedicationErrorMessage } from '../../medication/utils/medicationErrors';
+import { ApiError } from '@services/apiClient';
+import { toMedicationErrorMessage } from '@features/medication/utils/medicationErrors';
 
 /** Thông báo lỗi cho việc chăm sóc. */
 export const toCareErrorMessage = (error: unknown, isWrite = false): string => {

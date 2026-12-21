@@ -1,5 +1,5 @@
-import { ApiError } from '../../../services/apiClient';
-import { toMedicationErrorMessage } from '../../medication/utils/medicationErrors';
+import { ApiError } from '@services/apiClient';
+import { toMedicationErrorMessage } from '@features/medication/utils/medicationErrors';
 
 export const toBookingErrorMessage = (error: unknown, isWrite = false): string => {
   if (error instanceof ApiError) {

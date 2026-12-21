@@ -1,5 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
-import type { StoredDeletionRequest } from '../types';
+import type { StoredDeletionRequest } from '@features/account/types';
 
 const KEY = 'healmata.deletion.request';
 

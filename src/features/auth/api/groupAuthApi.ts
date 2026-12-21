@@ -1,8 +1,8 @@
-import { ApiError, apiClient } from '../../../services/apiClient';
-import { tokenStorageService } from '../services/tokenStorageService';
-import type { AcceptedResponse, ProfileDto, ProfileListResponse, SessionResponse } from '../types';
-import { normalizeEmail } from '../validations/authValidators';
-import { authApi, type AuthApi } from './authApi';
+import { ApiError, apiClient } from '@services/apiClient';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
+import type { AcceptedResponse, ProfileDto, ProfileListResponse, SessionResponse } from '@features/auth/types';
+import { normalizeEmail } from '@features/auth/validations/authValidators';
+import { authApi, type AuthApi } from '@features/auth/api/authApi';
 
 // Adapter for HealMata_BE_group (Go/Gin).
 type RegistrationResult = { email: string; verification_required: boolean };

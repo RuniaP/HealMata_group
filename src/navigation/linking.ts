@@ -1,6 +1,6 @@
 import * as Linking from 'expo-linking';
 import type { LinkingOptions } from '@react-navigation/native';
-import type { RootStackParamList } from '../types';
+import type { RootStackParamList } from '@app_types/index';
 
 export const linking: LinkingOptions<RootStackParamList> = {
   prefixes: [Linking.createURL('/'), 'healmata://'],

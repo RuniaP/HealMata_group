@@ -1,1 +1,1 @@
-export * from './CareWorkInviteScreen';
+export * from '@features/care/screens/invite/CareWorkInviteScreen';

@@ -1,3 +1,3 @@
-export * from './routeNames';
-export * from './api';
-export * from './timezones';
+export * from '@constants/routeNames';
+export * from '@constants/api';
+export * from '@constants/timezones';

@@ -1,6 +1,6 @@
-import type { RecurrenceDto, RecurrenceType, ScheduleDto } from '../types';
-import { GROUP_BACKEND } from '../../auth/utils/demoConfig';
-import { ApiError } from '../../../services/apiClient';
+import type { RecurrenceDto, RecurrenceType, ScheduleDto } from '@features/medication/types';
+import { GROUP_BACKEND } from '@features/auth/utils/demoConfig';
+import { ApiError } from '@services/apiClient';
 
 // Dịch giữa hợp đồng backend (API_HANDOFF_FRONTEND, Flow 02) và mô hình nội bộ của app.
 export type BackendRecurrenceType = 'DAILY' | 'WEEKDAYS' | 'ONE_TIME';

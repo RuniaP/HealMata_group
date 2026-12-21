@@ -1,1 +1,1 @@
-export * from './syncTypes';
+export * from '@features/sync/types/syncTypes';

@@ -1,1 +1,1 @@
-export * from './GrantReduceScreen';
+export * from '@features/family/screens/grantReduce/GrantReduceScreen';

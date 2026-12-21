@@ -1,1 +1,1 @@
-export * from './SupportCasesScreen';
+export * from '@features/support/screens/cases/SupportCasesScreen';

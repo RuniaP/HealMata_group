@@ -1,6 +1,6 @@
-import { ApiError } from '../../../services/apiClient';
-import type { CaseCategory, CaseDto } from '../types';
-import type { SupportApi } from './supportApi';
+import { ApiError } from '@services/apiClient';
+import type { CaseCategory, CaseDto } from '@features/support/types';
+import type { SupportApi } from '@features/support/api/supportApi';
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 export const CATEGORIES: CaseCategory[] = ['TECHNICAL', 'PAYMENT', 'CLINICAL', 'PRIVACY'];

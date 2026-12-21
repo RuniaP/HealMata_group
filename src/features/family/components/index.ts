@@ -1,2 +1,2 @@
-export * from './AccessDenied';
-export * from './withAccess';
+export * from '@features/family/components/AccessDenied';
+export * from '@features/family/components/withAccess';

@@ -1,8 +1,8 @@
-import { ApiError } from '../../../services/apiClient';
-import type { DeletionRequestDto, DeletionStoreKey } from '../types';
-import type { AccountApi } from './accountApi';
+import { ApiError } from "@services/apiClient";
+import type { DeletionRequestDto, DeletionStoreKey } from "@features/account/types";
+import type { AccountApi } from "@features/account/api/accountApi";
 
-const ORDER: DeletionStoreKey[] = ['profile', 'health', 'files'];
+const ORDER: DeletionStoreKey[] = ["profile", "health", "files"];
 
 /** Trạng thái mock. */
 export const accountMock = {
@@ -16,29 +16,39 @@ export const accountMock = {
   },
 };
 
-const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
+const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
 export const accountApiMock: AccountApi = {
   requestDeletion: async (body, key) => {
-    if (body.confirmation !== 'XOA') throw new ApiError('VALIDATION_FAILED', 422, { fields: { confirmation: 'INVALID' } });
+    if (body.confirmation !== "XOA")
+      throw new ApiError("VALIDATION_FAILED", 422, {
+        fields: { confirmation: "INVALID" },
+      });
     const existing = accountMock.byKey.get(key);
-    if (existing) return clone(accountMock.jobs.get(existing) as DeletionRequestDto); // cùng khóa: trả lại kết quả cũ
-    const id = `DEL-${String(accountMock.seq++).padStart(3, '0')}`;
+    if (existing)
+      return clone(accountMock.jobs.get(existing) as DeletionRequestDto); // cùng khóa: trả lại kết quả cũ
+    const id = `DEL-${String(accountMock.seq++).padStart(3, "0")}`;
     const now = new Date().toISOString();
-    const job: DeletionRequestDto = { request_id: id, status: 'PROCESSING', stores: { profile: false, health: false, files: false }, received_at: now, updated_at: now };
+    const job: DeletionRequestDto = {
+      request_id: id,
+      status: "PROCESSING",
+      stores: { profile: false, health: false, files: false },
+      received_at: now,
+      updated_at: now,
+    };
     accountMock.jobs.set(id, job);
     accountMock.byKey.set(key, id);
     return clone(job);
   },
   getDeletion: async (requestId) => {
     const job = accountMock.jobs.get(requestId);
-    if (!job) throw new ApiError('RESOURCE_NOT_FOUND', 404);
+    if (!job) throw new ApiError("RESOURCE_NOT_FOUND", 404);
     const next = ORDER.find((k) => !job.stores[k]);
     if (next) {
       job.stores[next] = true;
       job.updated_at = new Date().toISOString();
     }
-    if (ORDER.every((k) => job.stores[k])) job.status = 'COMPLETE';
+    if (ORDER.every((k) => job.stores[k])) job.status = "COMPLETE";
     return clone(job);
   },
 };

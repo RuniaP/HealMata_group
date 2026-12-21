@@ -1,6 +1,6 @@
-import { shouldMock } from '../../auth/utils/demoConfig';
-import { bookingApi } from '../api/bookingApi';
-import { bookingApiMock } from '../api/bookingApiMock';
+import { shouldMock } from '@features/auth/utils/demoConfig';
+import { bookingApi } from '@features/booking/api/bookingApi';
+import { bookingApiMock } from '@features/booking/api/bookingApiMock';
 
 export const bookingService = shouldMock('booking') ? bookingApiMock : bookingApi;
 

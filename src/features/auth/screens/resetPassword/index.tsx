@@ -1,1 +1,1 @@
-export * from './ResetPasswordScreen';
+export * from '@features/auth/screens/resetPassword/ResetPasswordScreen';

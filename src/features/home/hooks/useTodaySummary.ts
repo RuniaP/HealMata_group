@@ -1,12 +1,12 @@
 import { useCallback, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { useAuthStore } from '../../auth';
-import { GROUP_BACKEND, shouldMock } from '../../auth/utils/demoConfig';
-import { toAuthErrorMessage } from '../../auth/utils/authErrorMapper';
-import { formatTimeInZone, todayDateString } from '../../../utils/dateTime';
-import { getGroupToday } from '../../medication/api/groupDoseApi';
-import { todayApi, todayApiMock } from '../api';
-import type { TodayResponse, TodaySummary } from '../types';
+import { useAuthStore } from '@features/auth';
+import { GROUP_BACKEND, shouldMock } from '@features/auth/utils/demoConfig';
+import { toAuthErrorMessage } from '@features/auth/utils/authErrorMapper';
+import { formatTimeInZone, todayDateString } from '@utils/dateTime';
+import { getGroupToday } from '@features/medication/api/groupDoseApi';
+import { todayApi, todayApiMock } from '@features/home/api';
+import type { TodayResponse, TodaySummary } from '@features/home/types';
 
 const group: typeof todayApi = {
   getToday: async (profileId, date) => {

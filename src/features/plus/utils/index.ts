@@ -1,2 +1,2 @@
-export * from './plusMeta';
-export * from './plusErrors';
+export * from '@features/plus/utils/plusMeta';
+export * from '@features/plus/utils/plusErrors';

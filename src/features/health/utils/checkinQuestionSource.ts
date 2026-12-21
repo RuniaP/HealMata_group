@@ -1,5 +1,5 @@
-import type { CheckinAnswers } from '../types';
-import { activeQuestions, type CheckinQuestion } from './healthMeta';
+import type { CheckinAnswers } from '@features/health/types';
+import { activeQuestions, type CheckinQuestion } from '@features/health/utils/healthMeta';
 
 /** Nguồn câu hỏi của lượt AI hỏi thăm. */
 export type CheckinQuestionSource = {

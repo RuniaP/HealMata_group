@@ -1,20 +1,27 @@
-import { useTranslation } from '../i18n/language';
-import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, sizes, spacing, typography } from '../theme';
-import type { MainTabParamList } from '../types';
-import { AppIcon, type AppIconName } from './AppIcon';
+import { useTranslation } from "@i18n/language";
+import React from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { colors, sizes, spacing, typography } from "@theme/index";
+import type { MainTabParamList } from "@app_types/index";
+import { AppIcon, type AppIconName } from "@components/AppIcon";
 
-export const TAB_ITEMS: { name: keyof MainTabParamList; label: string; icon: AppIconName }[] = [
-  { name: 'Today', label: 'Hôm nay', icon: 'home-outline' },
-  { name: 'Medication', label: 'Thuốc', icon: 'pill' },
-  { name: 'Health', label: 'Sức khỏe', icon: 'heart-outline' },
-  { name: 'Family', label: 'Gia đình', icon: 'people-outline' },
-  { name: 'Account', label: 'Cá nhân', icon: 'person-outline' },
+export const TAB_ITEMS: {
+  name: keyof MainTabParamList;
+  label: string;
+  icon: AppIconName;
+}[] = [
+  { name: "Today", label: "Hôm nay", icon: "home-outline" },
+  { name: "Medication", label: "Thuốc", icon: "pill" },
+  { name: "Health", label: "Sức khỏe", icon: "heart-outline" },
+  { name: "Family", label: "Gia đình", icon: "people-outline" },
+  { name: "Account", label: "Cá nhân", icon: "person-outline" },
 ];
 
-type Props = { activeRoute: keyof MainTabParamList; onSelect: (name: keyof MainTabParamList) => void };
+type Props = {
+  activeRoute: keyof MainTabParamList;
+  onSelect: (name: keyof MainTabParamList) => void;
+};
 
 /** Thanh tab dưới cùng, dùng chung cho bottom tab thật và cho các màn phụ (để thanh tab luôn hiện như prototype). */
 export function AppTabBar({ activeRoute, onSelect }: Props) {
@@ -23,7 +30,13 @@ export function AppTabBar({ activeRoute, onSelect }: Props) {
   return (
     <View
       accessibilityRole="tablist"
-      style={[styles.bar, { height: sizes.tabBar.height + insets.bottom, paddingBottom: insets.bottom + spacing.xs }]}
+      style={[
+        styles.bar,
+        {
+          height: sizes.tabBar.height + insets.bottom,
+          paddingBottom: insets.bottom + spacing.xs,
+        },
+      ]}
     >
       {TAB_ITEMS.map((item) => {
         const active = item.name === activeRoute;
@@ -38,7 +51,9 @@ export function AppTabBar({ activeRoute, onSelect }: Props) {
             style={styles.item}
           >
             <AppIcon name={item.icon} size={sizes.icon.md} color={color} />
-            <Text style={[typography.tabLabel, { color }]}>{tr(item.label)}</Text>
+            <Text style={[typography.tabLabel, { color }]}>
+              {tr(item.label)}
+            </Text>
           </Pressable>
         );
       })}
@@ -48,11 +63,11 @@ export function AppTabBar({ activeRoute, onSelect }: Props) {
 
 const styles = StyleSheet.create({
   bar: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingTop: spacing.xs,
     backgroundColor: colors.surface,
     borderTopWidth: 1,
     borderTopColor: colors.divider,
   },
-  item: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2 },
+  item: { flex: 1, alignItems: "center", justifyContent: "center", gap: 2 },
 });

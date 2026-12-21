@@ -1,9 +1,26 @@
-import React, { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from 'react';
-import { Dimensions, Keyboard, Platform, ScrollView, StyleSheet, View, type ScrollViewProps } from 'react-native';
-import { spacing } from '../theme';
-import { fieldScrollOffset, keyboardOverlap } from '../utils/keyboardLayout';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import {
+  Dimensions,
+  Keyboard,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+  type ScrollViewProps,
+} from "react-native";
+import { spacing } from "@theme/index";
+import { fieldScrollOffset, keyboardOverlap } from "@utils/keyboardLayout";
 
-const FocusContext = createContext<React.Dispatch<React.SetStateAction<View | null>> | null>(null);
+const FocusContext = createContext<React.Dispatch<
+  React.SetStateAction<View | null>
+> | null>(null);
 
 /** Đăng ký khung ô nhập với vùng cuộn gần nhất, giữ nguyên ref của TextInput. */
 export function useKeyboardField(focused: boolean) {
@@ -20,9 +37,16 @@ export function useKeyboardField(focused: boolean) {
   return box;
 }
 
-type Props = Pick<ScrollViewProps, 'children' | 'contentContainerStyle' | 'style'>;
+type Props = Pick<
+  ScrollViewProps,
+  "children" | "contentContainerStyle" | "style"
+>;
 
-export function KeyboardAwareScrollView({ children, contentContainerStyle, style }: Props) {
+export function KeyboardAwareScrollView({
+  children,
+  contentContainerStyle,
+  style,
+}: Props) {
   const frame = useRef<View>(null);
   const scroll = useRef<ScrollView>(null);
   const [field, setField] = useState<View | null>(null);
@@ -38,9 +62,9 @@ export function KeyboardAwareScrollView({ children, contentContainerStyle, style
     const bounds = frame.current.getBoundingClientRect();
     const keyboard = Keyboard.metrics();
     let top = keyboard?.screenY ?? bounds.bottom;
-    if (keyboard && Platform.OS === 'android') {
+    if (keyboard && Platform.OS === "android") {
       // Một số cửa sổ tràn viền vẫn báo screenY ở đáy màn hình.
-      top = Math.min(top, Dimensions.get('screen').height - keyboard.height);
+      top = Math.min(top, Dimensions.get("screen").height - keyboard.height);
     }
     const overlap = keyboardOverlap(bounds, top);
     setInset(overlap);
@@ -48,19 +72,21 @@ export function KeyboardAwareScrollView({ children, contentContainerStyle, style
     // Android có thể đổi kích thước cửa sổ sau sự kiện bàn phím.
     // Đợi onLayout nếu vùng cuộn vẫn đang dùng khoảng bù cũ.
     const rect = viewport.getBoundingClientRect();
-    if (!rect.height || Math.abs(rect.bottom - (bounds.bottom - overlap)) > 1) return;
+    if (!rect.height || Math.abs(rect.bottom - (bounds.bottom - overlap)) > 1)
+      return;
     const box = field.getBoundingClientRect();
     if (!box.height) return;
     const offset = viewport.scrollTop;
     const y = fieldScrollOffset(offset, rect, box, spacing.md);
-    if (Math.abs(y - offset) > 0.5) scroll.current?.scrollTo({ y, animated: true });
+    if (Math.abs(y - offset) > 0.5)
+      scroll.current?.scrollTo({ y, animated: true });
   }, [field]);
 
   useLayoutEffect(() => {
     update();
     if (!field) return;
-    const show = Keyboard.addListener('keyboardDidShow', update);
-    const hide = Keyboard.addListener('keyboardDidHide', update);
+    const show = Keyboard.addListener("keyboardDidShow", update);
+    const hide = Keyboard.addListener("keyboardDidHide", update);
     return () => {
       show.remove();
       hide.remove();
@@ -69,7 +95,12 @@ export function KeyboardAwareScrollView({ children, contentContainerStyle, style
 
   return (
     <FocusContext.Provider value={setField}>
-      <View ref={frame} collapsable={false} style={[styles.frame, style]} onLayout={update}>
+      <View
+        ref={frame}
+        collapsable={false}
+        style={[styles.frame, style]}
+        onLayout={update}
+      >
         <ScrollView
           ref={scroll}
           style={{ marginBottom: inset }}

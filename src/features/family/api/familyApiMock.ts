@@ -1,7 +1,7 @@
-import { ApiError } from '../../../services/apiClient';
-import type { AccessGrantDto, InvitationDto } from '../types';
-import type { FamilyApi } from './familyApi';
-import { buildScopes, familyMock, nextFamilyId } from './mockDb';
+import { ApiError } from '@services/apiClient';
+import type { AccessGrantDto, InvitationDto } from '@features/family/types';
+import type { FamilyApi } from '@features/family/api/familyApi';
+import { buildScopes, familyMock, nextFamilyId } from '@features/family/api/mockDb';
 
 // API giả lập.
 const wait = (ms = 300) => new Promise<void>((r) => setTimeout(r, ms));

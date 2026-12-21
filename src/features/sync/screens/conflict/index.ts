@@ -1,1 +1,1 @@
-export * from './SyncConflictScreen';
+export * from '@features/sync/screens/conflict/SyncConflictScreen';

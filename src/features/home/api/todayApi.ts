@@ -1,8 +1,8 @@
-import { apiClient } from '../../../services/apiClient';
-import { tokenStorageService } from '../../auth/services/tokenStorageService';
-import { healthRecordCount } from '../../health/api/mockDb';
-import { occurrencesFor } from '../../medication/api/mockDb';
-import type { TodayResponse } from '../types';
+import { apiClient } from '@services/apiClient';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
+import { healthRecordCount } from '@features/health/api/mockDb';
+import { occurrencesFor } from '@features/medication/api/mockDb';
+import type { TodayResponse } from '@features/home/types';
 
 export type TodayApi = { getToday: (profileId: string, date: string) => Promise<TodayResponse> };
 

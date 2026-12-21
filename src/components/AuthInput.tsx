@@ -1,8 +1,14 @@
-import { useTranslation } from '../i18n/language';
-import React, { forwardRef, useState } from 'react';
-import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
-import { colors, radius, sizes, spacing, typography } from '../theme';
-import { useKeyboardField } from './KeyboardAwareScrollView';
+import { useTranslation } from "@i18n/language";
+import React, { forwardRef, useState } from "react";
+import {
+  StyleSheet,
+  Text,
+  TextInput,
+  TextInputProps,
+  View,
+} from "react-native";
+import { colors, radius, sizes, spacing, typography } from "@theme/index";
+import { useKeyboardField } from "@components/KeyboardAwareScrollView";
 
 type Props = TextInputProps & {
   label: string;
@@ -20,10 +26,20 @@ export const AuthInput = forwardRef<TextInput, Props>(function AuthInput(
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{tr(label)}</Text>
-      <View ref={box} collapsable={false} style={[styles.box, focused && styles.boxFocused, !!error && styles.boxError]}>
+      <View
+        ref={box}
+        collapsable={false}
+        style={[
+          styles.box,
+          focused && styles.boxFocused,
+          !!error && styles.boxError,
+        ]}
+      >
         <TextInput
           {...rest}
-          placeholder={rest.placeholder ? tr(rest.placeholder) : rest.placeholder}
+          placeholder={
+            rest.placeholder ? tr(rest.placeholder) : rest.placeholder
+          }
           ref={ref}
           accessibilityLabel={tr(label)}
           style={[styles.input, rest.multiline && styles.multiline, style]}
@@ -50,10 +66,14 @@ export const AuthInput = forwardRef<TextInput, Props>(function AuthInput(
 
 const styles = StyleSheet.create({
   field: { marginBottom: spacing.md },
-  label: { ...typography.label, color: colors.textLabel, marginBottom: spacing.sm - 1 },
+  label: {
+    ...typography.label,
+    color: colors.textLabel,
+    marginBottom: spacing.sm - 1,
+  },
   box: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     minHeight: sizes.input.height,
     borderRadius: radius.input,
     borderWidth: 1,
@@ -61,9 +81,22 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     paddingHorizontal: spacing.smMd,
   },
-  boxFocused: { borderColor: colors.focusRing, borderWidth: 2, paddingHorizontal: spacing.smMd - 1 },
+  boxFocused: {
+    borderColor: colors.focusRing,
+    borderWidth: 2,
+    paddingHorizontal: spacing.smMd - 1,
+  },
   boxError: { borderColor: colors.error },
-  input: { flex: 1, ...typography.body, color: colors.textPrimary, paddingVertical: spacing.smMd - 2 },
-  multiline: { maxHeight: sizes.input.height * 3, textAlignVertical: 'top' },
-  error: { ...typography.fieldError, color: colors.error, marginTop: spacing.xs },
+  input: {
+    flex: 1,
+    ...typography.body,
+    color: colors.textPrimary,
+    paddingVertical: spacing.smMd - 2,
+  },
+  multiline: { maxHeight: sizes.input.height * 3, textAlignVertical: "top" },
+  error: {
+    ...typography.fieldError,
+    color: colors.error,
+    marginTop: spacing.xs,
+  },
 });

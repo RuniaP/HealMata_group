@@ -1,1 +1,1 @@
-export * from './careTypes';
+export * from '@features/care/types/careTypes';

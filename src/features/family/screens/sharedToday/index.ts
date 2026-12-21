@@ -1,1 +1,1 @@
-export * from './SharedTodayScreen';
+export * from '@features/family/screens/sharedToday/SharedTodayScreen';

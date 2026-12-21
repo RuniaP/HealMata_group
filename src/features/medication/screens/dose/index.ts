@@ -1,1 +1,1 @@
-export * from './DoseDetailScreen';
+export * from '@features/medication/screens/dose/DoseDetailScreen';

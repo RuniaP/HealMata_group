@@ -1,5 +1,5 @@
-import { addDays } from '../../../utils/dateTime';
-import type { ReportRange } from '../types';
+import { addDays } from '@utils/dateTime';
+import type { ReportRange } from '@features/reports/types';
 
 export const REPORT_PERIODS = [3, 7, 30, 60, 90] as const;
 export const DEFAULT_PERIOD = 30;

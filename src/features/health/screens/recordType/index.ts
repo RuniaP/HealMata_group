@@ -1,1 +1,1 @@
-export * from './HealthRecordTypeScreen';
+export * from '@features/health/screens/recordType/HealthRecordTypeScreen';

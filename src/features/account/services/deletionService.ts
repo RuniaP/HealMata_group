@@ -1,14 +1,14 @@
-import { reminderService } from '../../reminders/services/reminderService';
-import { useAuthStore } from '../../auth/stores/authStore';
-import { reportService } from '../../reports/services/reportService';
-import { syncService } from '../../sync/services/syncService';
-import { useSyncStore } from '../../sync/stores/syncStore';
-import { useDeletionRequestStore } from '../stores/deletionRequestStore';
-import { useExportStore } from '../stores/exportStore';
-import type { DeletionRequestDto } from '../types';
-import { accountService } from './accountService';
-import { GROUP_BACKEND } from '../../auth/utils/demoConfig';
-import { ApiError } from '../../../services/apiClient';
+import { reminderService } from '@features/reminders/services/reminderService';
+import { useAuthStore } from '@features/auth/stores/authStore';
+import { reportService } from '@features/reports/services/reportService';
+import { syncService } from '@features/sync/services/syncService';
+import { useSyncStore } from '@features/sync/stores/syncStore';
+import { useDeletionRequestStore } from '@features/account/stores/deletionRequestStore';
+import { useExportStore } from '@features/account/stores/exportStore';
+import type { DeletionRequestDto } from '@features/account/types';
+import { accountService } from '@features/account/services/accountService';
+import { GROUP_BACKEND } from '@features/auth/utils/demoConfig';
+import { ApiError } from '@services/apiClient';
 
 /** Gửi yêu cầu xóa tài khoản (prototype HM-SCR-21). */
 export async function requestAccountDeletion(key: string): Promise<DeletionRequestDto> {

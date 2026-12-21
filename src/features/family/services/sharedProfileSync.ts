@@ -1,7 +1,7 @@
-import { useAuthStore } from '../../auth/stores/authStore';
-import type { AuthProfile } from '../../auth/types';
-import type { AccessGrantDto } from '../types';
-import { familyService } from './familyService';
+import { useAuthStore } from '@features/auth/stores/authStore';
+import type { AuthProfile } from '@features/auth/types';
+import type { AccessGrantDto } from '@features/family/types';
+import { familyService } from '@features/family/services/familyService';
 
 const DEFAULT_TZ = 'Asia/Ho_Chi_Minh'; // grant chưa kèm múi giờ của hồ sơ; backend chốt thì lấy từ grant
 

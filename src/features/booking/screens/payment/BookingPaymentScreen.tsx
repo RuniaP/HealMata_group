@@ -1,26 +1,42 @@
-import { useTranslation } from '../../../../i18n/language';
-import React, { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text } from 'react-native';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Card, GradientButton, NoteText, PrimaryButton, ScreenContainer, StatusPill, SummaryList } from '../../../../components';
-import { useFocusResource } from '../../../../hooks/useFocusResource';
-import { createIdempotencyKey } from '../../../../services/apiClient';
-import { colors, spacing, typography } from '../../../../theme';
-import type { AppStackParamList } from '../../../../types';
-import { AuthErrorState } from '../../../auth/components';
-import { bookingService, canSimulatePayment } from '../../services/bookingService';
-import type { SimulatedPayResult } from '../../types';
-import { quoteRows } from '../../utils/bookingMeta';
-import { toBookingErrorMessage } from '../../utils/bookingErrors';
+import { useTranslation } from "@i18n/language";
+import React, { useCallback, useRef, useState } from "react";
+import { ActivityIndicator, StyleSheet, Text } from "react-native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import {
+  Card,
+  GradientButton,
+  NoteText,
+  PrimaryButton,
+  ScreenContainer,
+  StatusPill,
+  SummaryList,
+} from "@components/index";
+import { useFocusResource } from "@hooks/useFocusResource";
+import { createIdempotencyKey } from "@services/apiClient";
+import { colors, spacing, typography } from "@theme/index";
+import type { AppStackParamList } from "@app_types/index";
+import { AuthErrorState } from "@features/auth/components";
+import {
+  bookingService,
+  canSimulatePayment,
+} from "@features/booking/services/bookingService";
+import type { SimulatedPayResult } from "@features/booking/types";
+import { quoteRows } from "@features/booking/utils/bookingMeta";
+import { toBookingErrorMessage } from "@features/booking/utils/bookingErrors";
 
-type Props = NativeStackScreenProps<AppStackParamList, 'BookingPayment'>;
+type Props = NativeStackScreenProps<AppStackParamList, "BookingPayment">;
 
 /** Thanh toán (prototype HM-SCR-53). */
 export function BookingPaymentScreen({ navigation, route }: Props) {
   const tr = useTranslation();
   const { holdId } = route.params;
   const loader = useCallback(() => bookingService.getHold(holdId), [holdId]);
-  const { status, data: hold, error, reload } = useFocusResource(loader, { mapError: (e) => toBookingErrorMessage(e) });
+  const {
+    status,
+    data: hold,
+    error,
+    reload,
+  } = useFocusResource(loader, { mapError: (e) => toBookingErrorMessage(e) });
   const [paying, setPaying] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const key = useRef(createIdempotencyKey()); // một giữ chỗ thanh toán một lần: bấm lại hoặc gửi lại không trả tiền hai lần
@@ -31,8 +47,15 @@ export function BookingPaymentScreen({ navigation, route }: Props) {
     setPaying(true);
     setActionError(null);
     try {
-      const r = await bookingService.pay(holdId, { simulated_result: result }, key.current);
-      navigation.replace('BookingResult', { bookingId: r.booking.booking_id, paymentRef: r.payment_ref });
+      const r = await bookingService.pay(
+        holdId,
+        { simulated_result: result },
+        key.current,
+      );
+      navigation.replace("BookingResult", {
+        bookingId: r.booking.booking_id,
+        paymentRef: r.payment_ref,
+      });
     } catch (e) {
       setActionError(toBookingErrorMessage(e, true));
       setPaying(false);
@@ -40,28 +63,56 @@ export function BookingPaymentScreen({ navigation, route }: Props) {
   };
 
   return (
-    <ScreenContainer tab="Today" title="Thanh toán" onBack={() => navigation.goBack()}>
-      {status === 'loading' && !hold ? <ActivityIndicator color={colors.primary} /> : null}
-      {status === 'error' && !hold ? (
+    <ScreenContainer
+      tab="Today"
+      title="Thanh toán"
+      onBack={() => navigation.goBack()}
+    >
+      {status === "loading" && !hold ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : null}
+      {status === "error" && !hold ? (
         <Card>
           <Text style={styles.error}>{tr(error)}</Text>
-          <PrimaryButton title="Thử lại" variant="secondary" onPress={() => void reload()} />
+          <PrimaryButton
+            title="Thử lại"
+            variant="secondary"
+            onPress={() => void reload()}
+          />
         </Card>
       ) : null}
       {hold ? (
         <Card>
-          <Text style={styles.heading}>{tr('Thanh toán mô phỏng')}</Text>
+          <Text style={styles.heading}>{tr("Thanh toán mô phỏng")}</Text>
           <StatusPill label="Chờ thanh toán" tone="warn" />
           <SummaryList rows={quoteRows(hold.quote)} />
-          <NoteText>{tr(simulate ? 'Cổng thanh toán được mô phỏng. Không có giao dịch tiền thật.' : 'Chưa kết nối cổng thanh toán nên chưa thanh toán được trong bản này.')}</NoteText>
+          <NoteText>
+            {tr(
+              simulate
+                ? "Cổng thanh toán được mô phỏng. Không có giao dịch tiền thật."
+                : "Chưa kết nối cổng thanh toán nên chưa thanh toán được trong bản này.",
+            )}
+          </NoteText>
           <AuthErrorState message={actionError} />
           {simulate ? (
             <>
-              <GradientButton title={paying ? 'Đang xử lý...' : 'Thanh toán thành công'} onPress={() => void pay('confirmed')} />
-              <PrimaryButton title="Đã trả, chưa tạo được lịch" variant="secondary" disabled={paying} onPress={() => void pay('pending')} />
+              <GradientButton
+                title={paying ? "Đang xử lý..." : "Thanh toán thành công"}
+                onPress={() => void pay("confirmed")}
+              />
+              <PrimaryButton
+                title="Đã trả, chưa tạo được lịch"
+                variant="secondary"
+                disabled={paying}
+                onPress={() => void pay("pending")}
+              />
             </>
           ) : null}
-          <PrimaryButton title="Quay lại kiểm tra đơn" variant="ghost" onPress={() => navigation.goBack()} />
+          <PrimaryButton
+            title="Quay lại kiểm tra đơn"
+            variant="ghost"
+            onPress={() => navigation.goBack()}
+          />
         </Card>
       ) : null}
     </ScreenContainer>
@@ -69,6 +120,14 @@ export function BookingPaymentScreen({ navigation, route }: Props) {
 }
 
 const styles = StyleSheet.create({
-  heading: { ...typography.heading, color: colors.textPrimary, marginBottom: spacing.sm },
-  error: { ...typography.fieldError, color: colors.error, marginBottom: spacing.smMd },
+  heading: {
+    ...typography.heading,
+    color: colors.textPrimary,
+    marginBottom: spacing.sm,
+  },
+  error: {
+    ...typography.fieldError,
+    color: colors.error,
+    marginBottom: spacing.smMd,
+  },
 });

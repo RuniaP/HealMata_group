@@ -1,4 +1,4 @@
-import { authApi, authApiMock } from '../api';
+import { authApi, authApiMock } from '@features/auth/api';
 import type {
   AuthUser,
   CreateProfileRequest,
@@ -9,11 +9,11 @@ import type {
   RecoveryConfirmRequest,
   RegistrationRequest,
   SessionResponse,
-} from '../types';
-import { AUTH_USE_MOCK, GROUP_BACKEND } from '../utils/demoConfig';
-import { groupAuthApi } from '../api/groupAuthApi';
-import { sessionService, loadCurrentUser } from './sessionService';
-import { tokenStorageService } from './tokenStorageService';
+} from '@features/auth/types';
+import { AUTH_USE_MOCK, GROUP_BACKEND } from '@features/auth/utils/demoConfig';
+import { groupAuthApi } from '@features/auth/api/groupAuthApi';
+import { sessionService, loadCurrentUser } from '@features/auth/services/sessionService';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
 
 const api = AUTH_USE_MOCK ? authApiMock : GROUP_BACKEND ? groupAuthApi : authApi;
 

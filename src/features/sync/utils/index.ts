@@ -1,1 +1,1 @@
-export * from './syncLabels';
+export * from '@features/sync/utils/syncLabels';

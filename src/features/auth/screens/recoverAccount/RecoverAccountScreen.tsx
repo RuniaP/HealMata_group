@@ -1,23 +1,23 @@
-import { useTranslation } from '../../../../i18n/language';
-import React, { useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { AuthInput, PrimaryButton, ScreenContainer } from '../../../../components';
-import { colors, spacing, typography } from '../../../../theme';
-import type { AuthStackParamList } from '../../../../types';
-import { AuthErrorState } from '../../components';
-import { useAuthForm } from '../../hooks';
-import { authService } from '../../services';
-import { toAuthErrorMessage } from '../../utils';
-import { normalizeEmail, validateEmail } from '../../validations';
+import { useTranslation } from "@i18n/language";
+import React, { useState } from "react";
+import { StyleSheet, Text } from "react-native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { AuthInput, PrimaryButton, ScreenContainer } from "@components/index";
+import { colors, spacing, typography } from "@theme/index";
+import type { AuthStackParamList } from "@app_types/index";
+import { AuthErrorState } from "@features/auth/components";
+import { useAuthForm } from "@features/auth/hooks";
+import { authService } from "@features/auth/services";
+import { toAuthErrorMessage } from "@features/auth/utils";
+import { normalizeEmail, validateEmail } from "@features/auth/validations";
 
-type Props = NativeStackScreenProps<AuthStackParamList, 'RecoverAccount'>;
-const FIELDS = ['email'] as const;
+type Props = NativeStackScreenProps<AuthStackParamList, "RecoverAccount">;
+const FIELDS = ["email"] as const;
 
 /** Tìm lại tài khoản (HM-SCR-25, handoff: POST /auth/recoveries). */
 export function RecoverAccountScreen({ navigation }: Props) {
   const tr = useTranslation();
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
   const form = useAuthForm(FIELDS);
@@ -31,23 +31,28 @@ export function RecoverAccountScreen({ navigation }: Props) {
     setSubmitting(true);
     try {
       await authService.requestRecovery(normalized);
-      navigation.navigate('ResetPassword', { email: normalized });
+      navigation.navigate("ResetPassword", { email: normalized });
     } catch (e) {
-      setApiError(toAuthErrorMessage(e, 'recovery'));
+      setApiError(toAuthErrorMessage(e, "recovery"));
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <ScreenContainer title="Tìm lại tài khoản" onBack={() => navigation.goBack()}>
+    <ScreenContainer
+      title="Tìm lại tài khoản"
+      onBack={() => navigation.goBack()}
+    >
       <Text style={styles.note}>
-        {tr('Nhập email để nhận hướng dẫn. Phản hồi không cho biết email có tồn tại hay không.')}
+        {tr(
+          "Nhập email để nhận hướng dẫn. Phản hồi không cho biết email có tồn tại hay không.",
+        )}
       </Text>
       <AuthInput
         label="Email"
         value={email}
-        {...form.field('email', setEmail)}
+        {...form.field("email", setEmail)}
         keyboardType="email-address"
         autoCapitalize="none"
         autoCorrect={false}
@@ -55,17 +60,25 @@ export function RecoverAccountScreen({ navigation }: Props) {
         editable={!submitting}
       />
       <AuthErrorState message={apiError} />
-      <PrimaryButton title="Gửi hướng dẫn" onPress={onSubmit} loading={submitting} />
+      <PrimaryButton
+        title="Gửi hướng dẫn"
+        onPress={onSubmit}
+        loading={submitting}
+      />
       <PrimaryButton
         title="Quay lại đăng nhập"
         variant="ghost"
         disabled={submitting}
-        onPress={() => navigation.navigate('Login')}
+        onPress={() => navigation.navigate("Login")}
       />
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  note: { ...typography.body, color: colors.textSecondary, marginBottom: spacing.md },
+  note: {
+    ...typography.body,
+    color: colors.textSecondary,
+    marginBottom: spacing.md,
+  },
 });

@@ -1,1 +1,1 @@
-export * from './ConsultDocumentScreen';
+export * from '@features/consult/screens/document/ConsultDocumentScreen';

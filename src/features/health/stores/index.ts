@@ -1,1 +1,1 @@
-export * from './checkinDraftStore';
+export * from '@features/health/stores/checkinDraftStore';

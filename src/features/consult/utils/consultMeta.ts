@@ -1,6 +1,6 @@
-import { formatDateInZone, formatTimeInZone } from '../../../utils/dateTime';
-import { BOOKING_TZ } from '../../booking/utils/bookingMeta';
-import type { ConsultDocumentDto, PacketDto, PacketScope, SessionDto } from '../types';
+import { formatDateInZone, formatTimeInZone } from '@utils/dateTime';
+import { BOOKING_TZ } from '@features/booking/utils/bookingMeta';
+import type { ConsultDocumentDto, PacketDto, PacketScope, SessionDto } from '@features/consult/types';
 
 export const PACKET_SCOPES: PacketScope[] = ['MEDICINE', 'HEALTH', 'REPORT'];
 /** Nhãn ô chọn ở màn Chuẩn bị buổi tư vấn (prototype HM-SCR-59). */

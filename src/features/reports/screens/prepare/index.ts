@@ -1,1 +1,1 @@
-export * from './ReportPrepareScreen';
+export * from '@features/reports/screens/prepare/ReportPrepareScreen';

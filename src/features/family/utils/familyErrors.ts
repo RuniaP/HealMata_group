@@ -1,5 +1,5 @@
-import { ApiError } from '../../../services/apiClient';
-import { toMedicationErrorMessage } from '../../medication/utils/medicationErrors';
+import { ApiError } from '@services/apiClient';
+import { toMedicationErrorMessage } from '@features/medication/utils/medicationErrors';
 
 /** Thông báo lỗi cho Gia đình. */
 export const toFamilyErrorMessage = (error: unknown, isWrite = false): string => {

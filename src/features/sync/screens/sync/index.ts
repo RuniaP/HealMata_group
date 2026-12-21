@@ -1,1 +1,1 @@
-export * from './SyncScreen';
+export * from '@features/sync/screens/sync/SyncScreen';

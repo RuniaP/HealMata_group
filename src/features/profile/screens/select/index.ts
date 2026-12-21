@@ -1,1 +1,1 @@
-export * from './ProfileSelectScreen';
+export * from '@features/profile/screens/select/ProfileSelectScreen';

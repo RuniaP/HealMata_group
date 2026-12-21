@@ -1,17 +1,31 @@
-import { useTranslation } from '../../../../i18n/language';
-import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Text } from 'react-native';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Card, CheckboxRow, ConfirmDialog, NoteText, PrimaryButton, ScreenContainer, SummaryList } from '../../../../components';
-import { createIdempotencyKey } from '../../../../services/apiClient';
-import { colors } from '../../../../theme';
-import type { AppStackParamList } from '../../../../types';
-import { AuthErrorState } from '../../../auth/components';
-import { familyService } from '../../services';
-import type { AccessGrantDto, AccessScopes, ScopeKey } from '../../types';
-import { SCOPE_LABELS, SCOPE_ORDER, normalizeScopes, toFamilyErrorMessage, validateReduce } from '../../utils';
+import { useTranslation } from "@i18n/language";
+import React, { useEffect, useRef, useState } from "react";
+import { ActivityIndicator, Text } from "react-native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import {
+  Card,
+  CheckboxRow,
+  ConfirmDialog,
+  NoteText,
+  PrimaryButton,
+  ScreenContainer,
+  SummaryList,
+} from "@components/index";
+import { createIdempotencyKey } from "@services/apiClient";
+import { colors } from "@theme/index";
+import type { AppStackParamList } from "@app_types/index";
+import { AuthErrorState } from "@features/auth/components";
+import { familyService } from "@features/family/services";
+import type { AccessGrantDto, AccessScopes, ScopeKey } from "@features/family/types";
+import {
+  SCOPE_LABELS,
+  SCOPE_ORDER,
+  normalizeScopes,
+  toFamilyErrorMessage,
+  validateReduce,
+} from "@features/family/utils";
 
-type Props = NativeStackScreenProps<AppStackParamList, 'FamilyGrantReduce'>;
+type Props = NativeStackScreenProps<AppStackParamList, "FamilyGrantReduce">;
 
 export function GrantReduceScreen({ navigation, route }: Props) {
   const tr = useTranslation();
@@ -23,7 +37,7 @@ export function GrantReduceScreen({ navigation, route }: Props) {
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
-  const keyRef = useRef<{ sig: string; key: string }>({ sig: '', key: '' });
+  const keyRef = useRef<{ sig: string; key: string }>({ sig: "", key: "" });
 
   useEffect(() => {
     let cancelled = false;
@@ -53,11 +67,16 @@ export function GrantReduceScreen({ navigation, route }: Props) {
     const next = normalizeScopes(scopes);
     const body = { expected_version: grant.version, scopes: next };
     const sig = JSON.stringify(body);
-    if (keyRef.current.sig !== sig) keyRef.current = { sig, key: createIdempotencyKey() };
+    if (keyRef.current.sig !== sig)
+      keyRef.current = { sig, key: createIdempotencyKey() };
     setBusy(true);
     setActionError(null);
     try {
-      await familyService.api.reduceGrant(grant.grant_id, body, keyRef.current.key);
+      await familyService.api.reduceGrant(
+        grant.grant_id,
+        body,
+        keyRef.current.key,
+      );
       setConfirm(false);
       navigation.goBack(); // về chi tiết quyền (tự tải lại khi focus)
     } catch (e) {
@@ -68,13 +87,22 @@ export function GrantReduceScreen({ navigation, route }: Props) {
   };
 
   return (
-    <ScreenContainer tab="Family" title="Giảm quyền chia sẻ" onBack={() => navigation.goBack()}>
-      {!grant && !loadError ? <ActivityIndicator color={colors.primary} /> : null}
+    <ScreenContainer
+      tab="Family"
+      title="Giảm quyền chia sẻ"
+      onBack={() => navigation.goBack()}
+    >
+      {!grant && !loadError ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : null}
       <AuthErrorState message={loadError} />
       {grant && scopes ? (
         <Card>
-          <Text accessibilityRole="header" style={{ marginBottom: 8, color: colors.textPrimary }}>
-            {tr('Giữ lại quyền nào?')}
+          <Text
+            accessibilityRole="header"
+            style={{ marginBottom: 8, color: colors.textPrimary }}
+          >
+            {tr("Giữ lại quyền nào?")}
           </Text>
           {SCOPE_ORDER.filter((k) => grant.scopes[k]).map((k: ScopeKey) => (
             <CheckboxRow
@@ -87,7 +115,11 @@ export function GrantReduceScreen({ navigation, route }: Props) {
               }}
             />
           ))}
-          <NoteText>{tr('Chỉ bỏ quyền đang có. Muốn thêm quyền cần lời mời hoặc đồng ý mới.')}</NoteText>
+          <NoteText>
+            {tr(
+              "Chỉ bỏ quyền đang có. Muốn thêm quyền cần lời mời hoặc đồng ý mới.",
+            )}
+          </NoteText>
           <AuthErrorState message={formError ?? actionError} />
           <PrimaryButton title="Xem lại tác động" onPress={onReview} />
         </Card>
@@ -96,11 +128,20 @@ export function GrantReduceScreen({ navigation, route }: Props) {
       <ConfirmDialog
         visible={confirm}
         title="Xác nhận giảm quyền?"
-        message={`${grant?.counterpart_name ?? tr('Người nhận')} sẽ mất các quyền được bỏ chọn; quyền còn lại tiếp tục có hiệu lực.\n\nChiều: ${grant?.profile_name ?? ''} → ${grant?.counterpart_name ?? ''}\nDữ liệu gốc: Được giữ nguyên\nThiết bị offline: Cập nhật khi kết nối lại`}
+        message={`${grant?.counterpart_name ?? tr("Người nhận")} sẽ mất các quyền được bỏ chọn; quyền còn lại tiếp tục có hiệu lực.\n\nChiều: ${grant?.profile_name ?? ""} → ${grant?.counterpart_name ?? ""}\nDữ liệu gốc: Được giữ nguyên\nThiết bị offline: Cập nhật khi kết nối lại`}
         onRequestClose={() => setConfirm(false)}
         actions={[
-          { title: 'Áp dụng giảm quyền', variant: 'primary', loading: busy, onPress: onApply },
-          { title: 'Quay lại', variant: 'secondary', onPress: () => setConfirm(false) },
+          {
+            title: "Áp dụng giảm quyền",
+            variant: "primary",
+            loading: busy,
+            onPress: onApply,
+          },
+          {
+            title: "Quay lại",
+            variant: "secondary",
+            onPress: () => setConfirm(false),
+          },
         ]}
       />
     </ScreenContainer>

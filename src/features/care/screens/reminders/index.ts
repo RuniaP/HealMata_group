@@ -1,1 +1,1 @@
-export * from './CareRemindersScreen';
+export * from '@features/care/screens/reminders/CareRemindersScreen';

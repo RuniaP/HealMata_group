@@ -1,1 +1,1 @@
-export * from './SplashScreen';
+export * from '@features/auth/screens/splash/SplashScreen';

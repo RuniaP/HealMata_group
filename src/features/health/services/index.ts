@@ -1,2 +1,2 @@
-export * from './healthService';
-export * from './checkinService';
+export * from '@features/health/services/healthService';
+export * from '@features/health/services/checkinService';

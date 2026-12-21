@@ -1,13 +1,13 @@
-import React from 'react';
-import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import { Edge, SafeAreaView } from 'react-native-safe-area-context';
-import { colors, safeArea, spacing } from '../theme';
-import type { MainTabParamList } from '../types';
-import { KeyboardAwareScrollView } from './KeyboardAwareScrollView';
-import { OfflineBanner } from './OfflineBanner';
-import { ProfileSwitchBar } from './ProfileSwitchBar';
-import { ScreenHeader } from './ScreenHeader';
-import { StackTabBar } from './StackTabBar';
+import React from "react";
+import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
+import { Edge, SafeAreaView } from "react-native-safe-area-context";
+import { colors, safeArea, spacing } from "@theme/index";
+import type { MainTabParamList } from "@app_types/index";
+import { KeyboardAwareScrollView } from "@components/KeyboardAwareScrollView";
+import { OfflineBanner } from "@components/OfflineBanner";
+import { ProfileSwitchBar } from "@components/ProfileSwitchBar";
+import { ScreenHeader } from "@components/ScreenHeader";
+import { StackTabBar } from "@components/StackTabBar";
 
 type Props = {
   children: React.ReactNode;
@@ -35,10 +35,17 @@ export function ScreenContainer({
   profileBar = true,
 }: Props) {
   return (
-    <SafeAreaView style={styles.safe} edges={edges ?? (tab ? ['top'] : ['top', 'bottom'])}>
-      {title || onBack || profileBar ? <ScreenHeader title={title} onBack={onBack} right={headerRight} /> : null}
+    <SafeAreaView
+      style={styles.safe}
+      edges={edges ?? (tab ? ["top"] : ["top", "bottom"])}
+    >
+      {title || onBack || profileBar ? (
+        <ScreenHeader title={title} onBack={onBack} right={headerRight} />
+      ) : null}
       {scroll ? (
-        <KeyboardAwareScrollView contentContainerStyle={[styles.content, contentStyle]}>
+        <KeyboardAwareScrollView
+          contentContainerStyle={[styles.content, contentStyle]}
+        >
           <OfflineBanner />
           {profileBar ? <ProfileSwitchBar /> : null}
           {children}

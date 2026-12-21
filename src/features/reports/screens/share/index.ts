@@ -1,1 +1,1 @@
-export * from './ReportShareScreen';
+export * from '@features/reports/screens/share/ReportShareScreen';

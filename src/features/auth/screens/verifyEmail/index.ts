@@ -1,1 +1,1 @@
-export * from './VerifyEmailScreen';
+export * from '@features/auth/screens/verifyEmail/VerifyEmailScreen';

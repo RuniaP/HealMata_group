@@ -1,1 +1,1 @@
-export * from './FirstSetupScreen';
+export * from '@features/auth/screens/firstSetup/FirstSetupScreen';

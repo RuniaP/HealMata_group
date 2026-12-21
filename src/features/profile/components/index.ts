@@ -1,1 +1,1 @@
-export * from './ProfileSwitchBar';
+export * from '@features/profile/components/ProfileSwitchBar';

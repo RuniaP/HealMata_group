@@ -1,5 +1,5 @@
-import { formatDateInZone, formatTimeInZone } from '../../../utils/dateTime';
-import type { CareAction, CareTaskDto, CareTaskStatus } from '../types';
+import { formatDateInZone, formatTimeInZone } from '@utils/dateTime';
+import type { CareAction, CareTaskDto, CareTaskStatus } from '@features/care/types';
 
 export const CARE_STATUS_LABEL: Record<CareTaskStatus, string> = {
   PENDING_ACCEPT: 'Chờ nhận',

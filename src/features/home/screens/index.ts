@@ -1,1 +1,1 @@
-export * from './today';
+export * from '@features/home/screens/today';

@@ -1,1 +1,1 @@
-export * from './SupportCreateScreen';
+export * from '@features/support/screens/create/SupportCreateScreen';

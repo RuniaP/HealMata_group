@@ -1,1 +1,1 @@
-export * from './PlusRestoreScreen';
+export * from '@features/plus/screens/restore/PlusRestoreScreen';

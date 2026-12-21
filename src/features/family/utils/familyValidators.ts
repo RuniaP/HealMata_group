@@ -1,5 +1,5 @@
-import type { AccessScopes } from '../types';
-import { hasAnyDataScope } from './familyMeta';
+import type { AccessScopes } from '@features/family/types';
+import { hasAnyDataScope } from '@features/family/utils/familyMeta';
 
 export const validateRecipientName = (v: string) => {
   const t = v.trim();

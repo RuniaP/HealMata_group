@@ -1,8 +1,8 @@
 import React, { useCallback } from 'react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { useSubjectAccess, type SubjectAccessKey } from '../../auth';
-import { syncSharedProfiles } from '../services/sharedProfileSync';
-import { AccessDeniedScreen } from './AccessDenied';
+import { useSubjectAccess, type SubjectAccessKey } from '@features/auth';
+import { syncSharedProfiles } from '@features/family/services/sharedProfileSync';
+import { AccessDeniedScreen } from '@features/family/components/AccessDenied';
 
 /** Chặn màn hình khi hồ sơ đang xem là hồ sơ được chia sẻ mà grant không đủ quyền (prototype Flow 06: canRead/canWrite theo phạm vi). */
 export function withAccess<P extends object>(Screen: React.ComponentType<P>, need: SubjectAccessKey, title: string): React.ComponentType<P> {

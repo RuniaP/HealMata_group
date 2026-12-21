@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
-import { useConnectivityStore } from '../../../services/connectivity';
-import { useAuthStore } from '../../auth/stores/authStore';
-import { useSyncStore } from '../stores/syncStore';
+import { useConnectivityStore } from '@services/connectivity';
+import { useAuthStore } from '@features/auth/stores/authStore';
+import { useSyncStore } from '@features/sync/stores/syncStore';
 
 const PROBE_INTERVAL_MS = 15000;
 

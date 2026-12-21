@@ -1,2 +1,2 @@
-export * from './select';
-export * from './create';
+export * from '@features/profile/screens/select';
+export * from '@features/profile/screens/create';

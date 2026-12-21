@@ -1,5 +1,5 @@
-import { apiClient, createIdempotencyKey, type RequestOptions } from '../../../services/apiClient';
-import { tokenStorageService } from '../../auth/services/tokenStorageService';
+import { apiClient, createIdempotencyKey, type RequestOptions } from '@services/apiClient';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
 import type {
   CreateScheduleRequest,
   DoseEventRequest,
@@ -11,13 +11,13 @@ import type {
   ScheduleWriteResponse,
   StopScheduleRequest,
   UpdateScheduleRequest,
-} from '../types';
+} from '@features/medication/types';
 import {
   recurrenceToBackend,
   scheduleFromBackend,
   type BackendSchedule,
   type BackendScheduleList,
-} from '../utils/scheduleMapper';
+} from '@features/medication/utils/scheduleMapper';
 
 export type MedicationApi = {
   listSchedules: (profileId: string) => Promise<ScheduleListResponse>;

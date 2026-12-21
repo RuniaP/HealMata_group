@@ -1,4 +1,4 @@
-import type { AuthProfile } from '../types';
+import type { AuthProfile } from '@features/auth/types';
 
 /** Quyền của người dùng trên hồ sơ đang xem (prototype Flow 06, authorizeOperation). */
 export type SubjectAccess = {

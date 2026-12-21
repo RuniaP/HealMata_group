@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import { createIdempotencyKey } from '../../../services/apiClient';
-import type { CheckinAnswers } from '../types';
+import { createIdempotencyKey } from '@services/apiClient';
+import type { CheckinAnswers } from '@features/health/types';
 
 /** Nháp lượt AI hỏi thăm, tách riêng theo tài khoản + hồ sơ (prototype: aiCheckinDrafts). */
 /** queued: đã lưu trên máy, chờ đồng bộ (offline hoặc lỗi mạng khi gửi). */

@@ -1,8 +1,15 @@
-import { useTranslation } from '../i18n/language';
-import React from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { colors, gradients, radius, sizes, spacing, typography } from '../theme';
+import { useTranslation } from "@i18n/language";
+import React from "react";
+import { Pressable, StyleSheet, Text } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import {
+  colors,
+  gradients,
+  radius,
+  sizes,
+  spacing,
+  typography,
+} from "@theme/index";
 
 type Props = { title: string; onPress: () => void };
 
@@ -15,7 +22,12 @@ export function GradientButton({ title, onPress }: Props) {
       onPress={onPress}
       style={({ pressed }) => [styles.wrap, pressed && styles.pressed]}
     >
-      <LinearGradient colors={gradients.cta} start={{ x: 0, y: 0.4 }} end={{ x: 1, y: 0.6 }} style={styles.fill}>
+      <LinearGradient
+        colors={gradients.cta}
+        start={{ x: 0, y: 0.4 }}
+        end={{ x: 1, y: 0.6 }}
+        style={styles.fill}
+      >
         <Text style={styles.text}>{tr(title)}</Text>
       </LinearGradient>
     </Pressable>
@@ -23,12 +35,17 @@ export function GradientButton({ title, onPress }: Props) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { borderRadius: radius.button, overflow: 'hidden', alignSelf: 'stretch', marginVertical: spacing.xs },
+  wrap: {
+    borderRadius: radius.button,
+    overflow: "hidden",
+    alignSelf: "stretch",
+    marginVertical: spacing.xs,
+  },
   pressed: { opacity: 0.85 },
   fill: {
     minHeight: sizes.button.primaryHeight,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     paddingHorizontal: spacing.md,
   },
   text: { ...typography.button, color: colors.onGradient },

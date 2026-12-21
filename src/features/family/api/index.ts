@@ -1,3 +1,3 @@
-export * from './familyApi';
-export * from './familyApiMock';
-export * from './devTools';
+export * from '@features/family/api/familyApi';
+export * from '@features/family/api/familyApiMock';
+export * from '@features/family/api/devTools';

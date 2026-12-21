@@ -1,6 +1,6 @@
-import { shouldMock } from '../../auth/utils/demoConfig';
-import type { CaseCategory, CaseMeasure } from '../types';
-import { findCase, supportMock } from './supportApiMock';
+import { shouldMock } from '@features/auth/utils/demoConfig';
+import type { CaseCategory, CaseMeasure } from '@features/support/types';
+import { findCase, supportMock } from '@features/support/api/supportApiMock';
 
 /** Công cụ thử cho bản mock: giả lập nhân viên hỗ trợ phân tuyến và công bố quyết định (app người dùng không làm được). */
 export const canSimulateStaff = () => __DEV__ && shouldMock('support');

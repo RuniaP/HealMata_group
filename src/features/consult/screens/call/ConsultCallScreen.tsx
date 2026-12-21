@@ -1,33 +1,46 @@
-import { useTranslation } from '../../../../i18n/language';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Card, ConfirmDialog, GradientButton, NoteText, PrimaryButton, ScreenContainer } from '../../../../components';
-import { useFocusResource } from '../../../../hooks/useFocusResource';
-import { ApiError, createIdempotencyKey } from '../../../../services/apiClient';
-import { colors, spacing, typography } from '../../../../theme';
-import type { AppStackParamList } from '../../../../types';
-import { AuthErrorState } from '../../../auth/components';
-import { bookingService } from '../../../booking/services/bookingService';
-import { DoctorAvatar } from '../../../booking/components';
-import { canSimulateDoctor, simulateInterruption } from '../../api/devTools';
-import { consultService } from '../../services/consultService';
-import { useConsultDeviceStore } from '../../stores/deviceStore';
-import { toConsultErrorMessage } from '../../utils/consultErrors';
-import { CALL_NOTE, callStatusText } from '../../utils/consultMeta';
+import { useTranslation } from "@i18n/language";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import {
+  Card,
+  ConfirmDialog,
+  GradientButton,
+  NoteText,
+  PrimaryButton,
+  ScreenContainer,
+} from "@components/index";
+import { useFocusResource } from "@hooks/useFocusResource";
+import { ApiError, createIdempotencyKey } from "@services/apiClient";
+import { colors, spacing, typography } from "@theme/index";
+import type { AppStackParamList } from "@app_types/index";
+import { AuthErrorState } from "@features/auth/components";
+import { bookingService } from "@features/booking/services/bookingService";
+import { DoctorAvatar } from "@features/booking/components";
+import { canSimulateDoctor, simulateInterruption } from "@features/consult/api/devTools";
+import { consultService } from "@features/consult/services/consultService";
+import { useConsultDeviceStore } from "@features/consult/stores/deviceStore";
+import { toConsultErrorMessage } from "@features/consult/utils/consultErrors";
+import { CALL_NOTE, callStatusText } from "@features/consult/utils/consultMeta";
 
-type Props = NativeStackScreenProps<AppStackParamList, 'ConsultCall'>;
+type Props = NativeStackScreenProps<AppStackParamList, "ConsultCall">;
 
 /** Buổi tư vấn (prototype HM-SCR-61, "Tham gia và nối lại"). */
 export function ConsultCallScreen({ navigation, route }: Props) {
   const tr = useTranslation();
   const { bookingId } = route.params;
   const loader = useCallback(async () => {
-    const [booking, session] = await Promise.all([bookingService.getBooking(bookingId), consultService.getSession(bookingId)]);
+    const [booking, session] = await Promise.all([
+      bookingService.getBooking(bookingId),
+      consultService.getSession(bookingId),
+    ]);
     return { booking, session };
   }, [bookingId]);
-  const { status, data, error, reload } = useFocusResource(loader, { mapError: (e) => toConsultErrorMessage(e) });
-  const { mic, camera, toggleMic, toggleCamera, reset } = useConsultDeviceStore();
+  const { status, data, error, reload } = useFocusResource(loader, {
+    mapError: (e) => toConsultErrorMessage(e),
+  });
+  const { mic, camera, toggleMic, toggleCamera, reset } =
+    useConsultDeviceStore();
   const [now, setNow] = useState(() => Date.now());
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState(false);
@@ -36,7 +49,7 @@ export function ConsultCallScreen({ navigation, route }: Props) {
 
   const b = data?.booking;
   const s = data?.session;
-  const live = s?.status === 'CONNECTED';
+  const live = s?.status === "CONNECTED";
   useEffect(() => {
     if (!live) return;
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -67,7 +80,7 @@ export function ConsultCallScreen({ navigation, route }: Props) {
       leaveKey.current = null;
       setAsking(false);
       reset();
-      navigation.replace('ConsultAfter', { bookingId });
+      navigation.replace("ConsultAfter", { bookingId });
     } catch (e) {
       setAsking(false);
       setActionError(toConsultErrorMessage(e, true));
@@ -81,48 +94,96 @@ export function ConsultCallScreen({ navigation, route }: Props) {
   };
 
   return (
-    <ScreenContainer tab="Today" title="Buổi tư vấn" onBack={() => navigation.goBack()}>
-      {status === 'loading' && !data ? <ActivityIndicator color={colors.primary} /> : null}
-      {status === 'error' && !data ? (
+    <ScreenContainer
+      tab="Today"
+      title="Buổi tư vấn"
+      onBack={() => navigation.goBack()}
+    >
+      {status === "loading" && !data ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : null}
+      {status === "error" && !data ? (
         <Card>
           <Text style={styles.error}>{tr(error)}</Text>
-          <PrimaryButton title="Thử lại" variant="secondary" onPress={() => void reload()} />
+          <PrimaryButton
+            title="Thử lại"
+            variant="secondary"
+            onPress={() => void reload()}
+          />
         </Card>
       ) : null}
-      {b && s && s.status === 'ENDED' ? (
+      {b && s && s.status === "ENDED" ? (
         <Card>
-          <Text style={styles.heading}>{tr('Buổi tư vấn đã kết thúc')}</Text>
-          <GradientButton title="Xem kết quả buổi tư vấn" onPress={() => navigation.replace('ConsultAfter', { bookingId })} />
+          <Text style={styles.heading}>{tr("Buổi tư vấn đã kết thúc")}</Text>
+          <GradientButton
+            title="Xem kết quả buổi tư vấn"
+            onPress={() => navigation.replace("ConsultAfter", { bookingId })}
+          />
         </Card>
       ) : null}
-      {b && s && s.status === 'WAITING' ? (
+      {b && s && s.status === "WAITING" ? (
         <Card>
-          <Text style={styles.heading}>{tr('Bạn chưa tham gia buổi tư vấn')}</Text>
-          <GradientButton title="Kiểm tra micro và camera" onPress={() => navigation.replace('ConsultDevice', { bookingId })} />
+          <Text style={styles.heading}>
+            {tr("Bạn chưa tham gia buổi tư vấn")}
+          </Text>
+          <GradientButton
+            title="Kiểm tra micro và camera"
+            onPress={() => navigation.replace("ConsultDevice", { bookingId })}
+          />
         </Card>
       ) : null}
-      {b && s && (s.status === 'CONNECTED' || s.status === 'INTERRUPTED') ? (
+      {b && s && (s.status === "CONNECTED" || s.status === "INTERRUPTED") ? (
         <>
           <View style={styles.stage} accessibilityRole="summary">
             <DoctorAvatar name={b.doctor_name} size={96} />
             <Text style={styles.person}>{b.doctor_name}</Text>
             <Text style={styles.status}>{tr(callStatusText(s, now))}</Text>
-            <View style={styles.self} accessibilityLabel={tr('Khung người tham gia')}>
-              <Text style={styles.selfText}>{tr('Bạn')}</Text>
+            <View
+              style={styles.self}
+              accessibilityLabel={tr("Khung người tham gia")}
+            >
+              <Text style={styles.selfText}>{tr("Bạn")}</Text>
             </View>
           </View>
           <Card>
             <View accessibilityRole="text" accessibilityLiveRegion="polite">
-              <Text style={styles.device}>{tr(mic ? 'Micro đang bật' : 'Micro đang tắt')} · {tr(camera ? 'Camera đang bật' : 'Camera đang tắt')}</Text>
+              <Text style={styles.device}>
+                {tr(mic ? "Micro đang bật" : "Micro đang tắt")} ·{" "}
+                {tr(camera ? "Camera đang bật" : "Camera đang tắt")}
+              </Text>
             </View>
             <AuthErrorState message={actionError} />
-            <PrimaryButton title={mic ? 'Tắt micro' : 'Bật micro'} variant="secondary" onPress={toggleMic} />
-            <PrimaryButton title={camera ? 'Tắt camera' : 'Bật camera'} variant="secondary" onPress={toggleCamera} />
-            {s.status === 'INTERRUPTED' ? <GradientButton title={busy ? 'Đang nối lại...' : 'Nối lại buổi tư vấn'} onPress={() => void onReconnect()} /> : null}
-            {canSimulateDoctor() && s.status === 'CONNECTED' ? (
-              <PrimaryButton title="Test: mô phỏng gián đoạn" variant="ghost" onPress={() => { simulateInterruption(bookingId); void reload(); }} />
+            <PrimaryButton
+              title={mic ? "Tắt micro" : "Bật micro"}
+              variant="secondary"
+              onPress={toggleMic}
+            />
+            <PrimaryButton
+              title={camera ? "Tắt camera" : "Bật camera"}
+              variant="secondary"
+              onPress={toggleCamera}
+            />
+            {s.status === "INTERRUPTED" ? (
+              <GradientButton
+                title={busy ? "Đang nối lại..." : "Nối lại buổi tư vấn"}
+                onPress={() => void onReconnect()}
+              />
             ) : null}
-            <PrimaryButton title="Kết thúc cuộc gọi" variant="danger" onPress={() => setAsking(true)} />
+            {canSimulateDoctor() && s.status === "CONNECTED" ? (
+              <PrimaryButton
+                title="Test: mô phỏng gián đoạn"
+                variant="ghost"
+                onPress={() => {
+                  simulateInterruption(bookingId);
+                  void reload();
+                }}
+              />
+            ) : null}
+            <PrimaryButton
+              title="Kết thúc cuộc gọi"
+              variant="danger"
+              onPress={() => setAsking(true)}
+            />
             <NoteText>{tr(CALL_NOTE)}</NoteText>
           </Card>
         </>
@@ -134,8 +195,17 @@ export function ConsultCallScreen({ navigation, route }: Props) {
         message="Sau khi kết thúc, bạn không tham gia lại phiên này. Dịch vụ chỉ được xác nhận hoàn tất khi bác sĩ xác nhận."
         onRequestClose={() => setAsking(false)}
         actions={[
-          { title: 'Kết thúc cuộc gọi', variant: 'danger', loading: busy, onPress: () => void onLeave() },
-          { title: 'Ở lại buổi tư vấn', variant: 'secondary', onPress: () => setAsking(false) },
+          {
+            title: "Kết thúc cuộc gọi",
+            variant: "danger",
+            loading: busy,
+            onPress: () => void onLeave(),
+          },
+          {
+            title: "Ở lại buổi tư vấn",
+            variant: "secondary",
+            onPress: () => setAsking(false),
+          },
         ]}
       />
     </ScreenContainer>
@@ -143,12 +213,50 @@ export function ConsultCallScreen({ navigation, route }: Props) {
 }
 
 const styles = StyleSheet.create({
-  heading: { ...typography.heading, color: colors.textPrimary, marginBottom: spacing.sm },
-  error: { ...typography.fieldError, color: colors.error, marginBottom: spacing.smMd },
-  stage: { backgroundColor: colors.mint, borderRadius: 20, minHeight: 240, alignItems: 'center', justifyContent: 'center', padding: spacing.lg, marginBottom: spacing.md },
-  person: { ...typography.heading, color: colors.textPrimary, marginTop: spacing.md },
-  status: { ...typography.lead, color: colors.textSecondary, marginTop: spacing.xs },
-  self: { position: 'absolute', right: spacing.md, bottom: spacing.md, width: 72, height: 96, borderRadius: 12, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
+  heading: {
+    ...typography.heading,
+    color: colors.textPrimary,
+    marginBottom: spacing.sm,
+  },
+  error: {
+    ...typography.fieldError,
+    color: colors.error,
+    marginBottom: spacing.smMd,
+  },
+  stage: {
+    backgroundColor: colors.mint,
+    borderRadius: 20,
+    minHeight: 240,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: spacing.lg,
+    marginBottom: spacing.md,
+  },
+  person: {
+    ...typography.heading,
+    color: colors.textPrimary,
+    marginTop: spacing.md,
+  },
+  status: {
+    ...typography.lead,
+    color: colors.textSecondary,
+    marginTop: spacing.xs,
+  },
+  self: {
+    position: "absolute",
+    right: spacing.md,
+    bottom: spacing.md,
+    width: 72,
+    height: 96,
+    borderRadius: 12,
+    backgroundColor: colors.surface,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   selfText: { ...typography.lead, color: colors.textSecondary },
-  device: { ...typography.lead, color: colors.textSecondary, marginBottom: spacing.md },
+  device: {
+    ...typography.lead,
+    color: colors.textSecondary,
+    marginBottom: spacing.md,
+  },
 });

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { apiClient } from '../../../services/apiClient';
-import { useAuthStore } from '../stores';
+import { apiClient } from '@services/apiClient';
+import { useAuthStore } from '@features/auth/stores';
 
 /** Thời gian tối thiểu hiển thị Splash để người dùng kịp thấy logo (Figma). */
 export const SPLASH_MIN_MS = 1200;

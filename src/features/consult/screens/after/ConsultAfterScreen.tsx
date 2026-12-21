@@ -1,50 +1,97 @@
-import { useTranslation } from '../../../../i18n/language';
-import React, { useCallback } from 'react';
-import { ActivityIndicator, StyleSheet, Text } from 'react-native';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Card, GradientButton, NoteText, PrimaryButton, ScreenContainer, SummaryList } from '../../../../components';
-import { useFocusResource } from '../../../../hooks/useFocusResource';
-import { colors, spacing, typography } from '../../../../theme';
-import type { AppStackParamList } from '../../../../types';
-import { DoctorSimulator } from '../../components';
-import { consultService } from '../../services/consultService';
-import { toConsultErrorMessage } from '../../utils/consultErrors';
-import { AFTER_NOTE, sessionRows } from '../../utils/consultMeta';
+import { useTranslation } from "@i18n/language";
+import React, { useCallback } from "react";
+import { ActivityIndicator, StyleSheet, Text } from "react-native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import {
+  Card,
+  GradientButton,
+  NoteText,
+  PrimaryButton,
+  ScreenContainer,
+  SummaryList,
+} from "@components/index";
+import { useFocusResource } from "@hooks/useFocusResource";
+import { colors, spacing, typography } from "@theme/index";
+import type { AppStackParamList } from "@app_types/index";
+import { DoctorSimulator } from "@features/consult/components";
+import { consultService } from "@features/consult/services/consultService";
+import { toConsultErrorMessage } from "@features/consult/utils/consultErrors";
+import { AFTER_NOTE, sessionRows } from "@features/consult/utils/consultMeta";
 
-type Props = NativeStackScreenProps<AppStackParamList, 'ConsultAfter'>;
+type Props = NativeStackScreenProps<AppStackParamList, "ConsultAfter">;
 
 /** Sau buổi tư vấn (prototype HM-SCR-62). */
 export function ConsultAfterScreen({ navigation, route }: Props) {
   const tr = useTranslation();
   const { bookingId } = route.params;
   const loader = useCallback(async () => {
-    const [session, document] = await Promise.all([consultService.getSession(bookingId), consultService.getDocument(bookingId)]);
+    const [session, document] = await Promise.all([
+      consultService.getSession(bookingId),
+      consultService.getDocument(bookingId),
+    ]);
     return { session, document };
   }, [bookingId]);
-  const { status, data, error, reload } = useFocusResource(loader, { mapError: (e) => toConsultErrorMessage(e) });
+  const { status, data, error, reload } = useFocusResource(loader, {
+    mapError: (e) => toConsultErrorMessage(e),
+  });
 
   return (
-    <ScreenContainer tab="Today" title="Sau buổi tư vấn" onBack={() => navigation.navigate('BookingDetail', { bookingId })}>
-      {status === 'loading' && !data ? <ActivityIndicator color={colors.primary} /> : null}
-      {status === 'error' && !data ? (
+    <ScreenContainer
+      tab="Today"
+      title="Sau buổi tư vấn"
+      onBack={() => navigation.navigate("BookingDetail", { bookingId })}
+    >
+      {status === "loading" && !data ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : null}
+      {status === "error" && !data ? (
         <Card>
           <Text style={styles.error}>{tr(error)}</Text>
-          <PrimaryButton title="Thử lại" variant="secondary" onPress={() => void reload()} />
+          <PrimaryButton
+            title="Thử lại"
+            variant="secondary"
+            onPress={() => void reload()}
+          />
         </Card>
       ) : null}
       {data ? (
         <>
           <Card>
-            <Text style={styles.heading}>{tr('Kết quả phiên')}</Text>
+            <Text style={styles.heading}>{tr("Kết quả phiên")}</Text>
             <SummaryList rows={sessionRows(data.session, data.document)} />
-            <GradientButton title="Xem tài liệu của bác sĩ" onPress={() => navigation.navigate('ConsultDocument', { bookingId })} />
-            <PrimaryButton title="Gửi phản ánh về buổi tư vấn" variant="secondary" onPress={() => navigation.navigate('SupportCreate', { reference: bookingId, category: 'TECHNICAL' })} />
+            <GradientButton
+              title="Xem tài liệu của bác sĩ"
+              onPress={() =>
+                navigation.navigate("ConsultDocument", { bookingId })
+              }
+            />
+            <PrimaryButton
+              title="Gửi phản ánh về buổi tư vấn"
+              variant="secondary"
+              onPress={() =>
+                navigation.navigate("SupportCreate", {
+                  reference: bookingId,
+                  category: "TECHNICAL",
+                })
+              }
+            />
           </Card>
           <Card>
-            <Text style={styles.heading}>{tr('Tiếp tục theo dõi')}</Text>
+            <Text style={styles.heading}>{tr("Tiếp tục theo dõi")}</Text>
             <NoteText>{tr(AFTER_NOTE)}</NoteText>
-            <DoctorSimulator bookingId={bookingId} serviceConfirmed={data.session.service_confirmed} published={data.document.status === 'PUBLISHED'} onChanged={() => void reload()} />
-            <PrimaryButton title="Về Hôm nay" variant="ghost" onPress={() => navigation.navigate('MainTabs', { screen: 'Today' })} />
+            <DoctorSimulator
+              bookingId={bookingId}
+              serviceConfirmed={data.session.service_confirmed}
+              published={data.document.status === "PUBLISHED"}
+              onChanged={() => void reload()}
+            />
+            <PrimaryButton
+              title="Về Hôm nay"
+              variant="ghost"
+              onPress={() =>
+                navigation.navigate("MainTabs", { screen: "Today" })
+              }
+            />
           </Card>
         </>
       ) : null}
@@ -53,6 +100,14 @@ export function ConsultAfterScreen({ navigation, route }: Props) {
 }
 
 const styles = StyleSheet.create({
-  heading: { ...typography.heading, color: colors.textPrimary, marginBottom: spacing.sm },
-  error: { ...typography.fieldError, color: colors.error, marginBottom: spacing.smMd },
+  heading: {
+    ...typography.heading,
+    color: colors.textPrimary,
+    marginBottom: spacing.sm,
+  },
+  error: {
+    ...typography.fieldError,
+    color: colors.error,
+    marginBottom: spacing.smMd,
+  },
 });

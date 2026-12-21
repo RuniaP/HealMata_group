@@ -1,5 +1,5 @@
-import { todayDateString } from '../../../utils/dateTime';
-import type { CreateScheduleRequest, MedicationDraft, RecurrenceDto, RecurrenceType, ScheduleDto } from '../types';
+import { todayDateString } from '@utils/dateTime';
+import type { CreateScheduleRequest, MedicationDraft, RecurrenceDto, RecurrenceType, ScheduleDto } from '@features/medication/types';
 
 export const DAY_NAMES = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] as const;
 export const WEEKDAY_OPTIONS = [1, 2, 3, 4, 5, 6, 0].map((n) => ({ value: n, label: DAY_NAMES[n] }));

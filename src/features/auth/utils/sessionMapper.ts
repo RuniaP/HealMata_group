@@ -1,4 +1,4 @@
-import type { AuthProfile, AuthUser, ProfileDto, SessionResponse } from '../types';
+import type { AuthProfile, AuthUser, ProfileDto, SessionResponse } from '@features/auth/types';
 
 export const profileFromDto = (p: ProfileDto): AuthProfile => ({
   profileId: p.profile_id,

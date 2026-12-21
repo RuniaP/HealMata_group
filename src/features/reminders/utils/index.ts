@@ -1,2 +1,2 @@
-export * from './reminderPlan';
-export * from './reminderErrors';
+export * from '@features/reminders/utils/reminderPlan';
+export * from '@features/reminders/utils/reminderErrors';

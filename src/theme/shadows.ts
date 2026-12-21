@@ -1,5 +1,5 @@
 import { Platform, type ViewStyle } from 'react-native';
-import { colors } from './colors';
+import { colors } from '@theme/colors';
 
 const makeShadow = (opacity: number, offsetY: number, radius: number, elevation: number): ViewStyle => ({
   shadowColor: colors.shadow,

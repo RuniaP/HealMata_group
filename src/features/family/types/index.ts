@@ -1,1 +1,1 @@
-export * from './familyTypes';
+export * from '@features/family/types/familyTypes';

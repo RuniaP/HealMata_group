@@ -1,1 +1,1 @@
-export * from './accountTypes';
+export * from '@features/account/types/accountTypes';

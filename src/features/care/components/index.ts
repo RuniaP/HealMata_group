@@ -1,1 +1,1 @@
-export * from './CareTaskState';
+export * from '@features/care/components/CareTaskState';

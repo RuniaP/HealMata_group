@@ -1,4 +1,4 @@
-import type { AccessGrantDto, AccessScopes, InvitationDto } from '../types';
+import type { AccessGrantDto, AccessScopes, InvitationDto } from '@features/family/types';
 
 let counter = 1;
 export const nextFamilyId = (prefix: string) => `${prefix}_${Date.now().toString(36)}${(counter++).toString(36)}`;

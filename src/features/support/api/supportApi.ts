@@ -1,6 +1,6 @@
-import { apiClient, type RequestOptions } from '../../../services/apiClient';
-import { tokenStorageService } from '../../auth/services/tokenStorageService';
-import type { AppealRequest, CaseDto, CreateCaseRequest, SupplementRequest } from '../types';
+import { apiClient, type RequestOptions } from '@services/apiClient';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
+import type { AppealRequest, CaseDto, CreateCaseRequest, SupplementRequest } from '@features/support/types';
 
 /** Phản ánh, hỗ trợ và kháng nghị (Flow 17). */
 export type SupportApi = {

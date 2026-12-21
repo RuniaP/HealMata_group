@@ -1,1 +1,1 @@
-export * from './todayTypes';
+export * from '@features/home/types/todayTypes';

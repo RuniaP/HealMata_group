@@ -1,6 +1,6 @@
-import type { AuthProfile } from '../types';
-import { accessFor } from '../utils/subjectAccess';
-import { useAuthStore } from './authStore';
+import type { AuthProfile } from '@features/auth/types';
+import { accessFor } from '@features/auth/utils/subjectAccess';
+import { useAuthStore } from '@features/auth/stores/authStore';
 
 // Hook/selector để screen dùng gọn, chỉ re-render khi đúng phần dữ liệu thay đổi.
 export const useAuthState = () => useAuthStore((s) => s.authState);

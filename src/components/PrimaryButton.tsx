@@ -1,10 +1,18 @@
-import { useTranslation } from '../i18n/language';
-import React from 'react';
-import { ActivityIndicator, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { colors, radius, sizes, spacing, typography } from '../theme';
+import { useTranslation } from "@i18n/language";
+import React from "react";
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  ViewStyle,
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { colors, radius, sizes, spacing, typography } from "@theme/index";
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'brand';
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "brand";
 
 type Props = {
   title: string;
@@ -16,17 +24,25 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-export function PrimaryButton({ title, onPress, variant = 'primary', loading, disabled, icon, style }: Props) {
+export function PrimaryButton({
+  title,
+  onPress,
+  variant = "primary",
+  loading,
+  disabled,
+  icon,
+  style,
+}: Props) {
   const tr = useTranslation();
   const isDisabled = disabled || loading;
   const textColor =
-    variant === 'primary' || variant === 'danger'
+    variant === "primary" || variant === "danger"
       ? colors.onPrimary
-      : variant === 'brand'
+      : variant === "brand"
         ? colors.onBrandGreen
-        : variant === 'ghost'
-        ? colors.primaryDark
-        : colors.secondaryText;
+        : variant === "ghost"
+          ? colors.primaryDark
+          : colors.secondaryText;
 
   return (
     <Pressable
@@ -35,11 +51,11 @@ export function PrimaryButton({ title, onPress, variant = 'primary', loading, di
       disabled={isDisabled}
       style={({ pressed }) => [
         styles.base,
-        variant === 'primary' && styles.primary,
-        variant === 'secondary' && styles.secondary,
-        variant === 'ghost' && styles.ghost,
-        variant === 'danger' && styles.danger,
-        variant === 'brand' && styles.brand,
+        variant === "primary" && styles.primary,
+        variant === "secondary" && styles.secondary,
+        variant === "ghost" && styles.ghost,
+        variant === "danger" && styles.danger,
+        variant === "brand" && styles.brand,
         pressed && styles.pressed,
         isDisabled && styles.disabled,
         style,
@@ -49,8 +65,15 @@ export function PrimaryButton({ title, onPress, variant = 'primary', loading, di
         <ActivityIndicator color={textColor} />
       ) : (
         <View style={styles.row}>
-          {icon ? <Ionicons name={icon} size={sizes.icon.md} color={textColor} /> : null}
-          <Text style={[variant === 'ghost' ? styles.ghostText : typography.button, { color: textColor }]}>
+          {icon ? (
+            <Ionicons name={icon} size={sizes.icon.md} color={textColor} />
+          ) : null}
+          <Text
+            style={[
+              variant === "ghost" ? styles.ghostText : typography.button,
+              { color: textColor },
+            ]}
+          >
             {tr(title)}
           </Text>
         </View>
@@ -65,19 +88,33 @@ const styles = StyleSheet.create({
     minHeight: sizes.button.primaryHeight,
     borderRadius: radius.button,
     paddingHorizontal: spacing.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignSelf: 'stretch',
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "stretch",
     borderWidth: 1,
-    borderColor: 'transparent',
+    borderColor: "transparent",
   },
   primary: { backgroundColor: colors.primary },
-  secondary: { backgroundColor: colors.secondarySurface, borderColor: colors.border },
-  ghost: { backgroundColor: 'transparent', minHeight: sizes.button.ghostHeight },
+  secondary: {
+    backgroundColor: colors.secondarySurface,
+    borderColor: colors.border,
+  },
+  ghost: {
+    backgroundColor: "transparent",
+    minHeight: sizes.button.ghostHeight,
+  },
   danger: { backgroundColor: colors.danger },
-  brand: { backgroundColor: colors.brandGreen, minHeight: sizes.button.largeHeight },
+  brand: {
+    backgroundColor: colors.brandGreen,
+    minHeight: sizes.button.largeHeight,
+  },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.48 },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: spacing.sm,
+  },
   ghostText: { ...typography.lead },
 });

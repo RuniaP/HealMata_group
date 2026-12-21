@@ -1,8 +1,8 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
 
-import type { HealthMeasureDraft } from '../features/health/types';
-import type { InviteDraft } from '../features/family/types';
-import type { MedicationDraft } from '../features/medication/types';
+import type { HealthMeasureDraft } from '@features/health/types';
+import type { InviteDraft } from '@features/family/types';
+import type { MedicationDraft } from '@features/medication/types';
 
 export type SocialProvider = 'Google' | 'Facebook';
 

@@ -1,1 +1,1 @@
-export * from './ReportListScreen';
+export * from '@features/reports/screens/list/ReportListScreen';

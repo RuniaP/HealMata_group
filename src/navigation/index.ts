@@ -1,2 +1,2 @@
-export * from './RootNavigator';
-export * from './linking';
+export * from '@navigation/RootNavigator';
+export * from '@navigation/linking';

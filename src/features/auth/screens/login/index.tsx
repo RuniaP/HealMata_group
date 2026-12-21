@@ -1,1 +1,1 @@
-export * from './LoginScreen';
+export * from '@features/auth/screens/login/LoginScreen';

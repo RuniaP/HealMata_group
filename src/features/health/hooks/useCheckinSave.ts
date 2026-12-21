@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
-import { ApiError } from '../../../services/apiClient';
-import { queuedWrite } from '../../sync/services/queuedWrite';
-import type { AppStackParamList } from '../../../types';
-import { useActiveProfile, useSubjectAccess } from '../../auth';
-import { buildCheckinRequest, healthService, saveCheckinEntry } from '../services';
-import { useCheckinDraftStore } from '../stores';
-import { toHealthErrorMessage } from '../utils';
-import { useCheckinSession } from './useCheckinSession';
+import { ApiError } from '@services/apiClient';
+import { queuedWrite } from '@features/sync/services/queuedWrite';
+import type { AppStackParamList } from '@app_types/index';
+import { useActiveProfile, useSubjectAccess } from '@features/auth';
+import { buildCheckinRequest, healthService, saveCheckinEntry } from '@features/health/services';
+import { useCheckinDraftStore } from '@features/health/stores';
+import { toHealthErrorMessage } from '@features/health/utils';
+import { useCheckinSession } from '@features/health/hooks/useCheckinSession';
 
 /** Lưu lượt hỏi đáp. */
 export function useCheckinSave() {

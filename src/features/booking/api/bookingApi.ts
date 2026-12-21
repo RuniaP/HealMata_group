@@ -1,6 +1,6 @@
-import { apiClient, type RequestOptions } from '../../../services/apiClient';
-import { tokenStorageService } from '../../auth/services/tokenStorageService';
-import type { BookingDto, BookingPolicyDto, CancelRequest, DoctorDto, HoldDto, HoldRequest, PayRequest, PayResponse, RescheduleRequest, SlotDto } from '../types';
+import { apiClient, type RequestOptions } from '@services/apiClient';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
+import type { BookingDto, BookingPolicyDto, CancelRequest, DoctorDto, HoldDto, HoldRequest, PayRequest, PayResponse, RescheduleRequest, SlotDto } from '@features/booking/types';
 
 /** Chọn bác sĩ và đặt lịch. */
 export type BookingApi = {

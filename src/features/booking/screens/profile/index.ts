@@ -1,1 +1,1 @@
-export * from './DoctorProfileScreen';
+export * from '@features/booking/screens/profile/DoctorProfileScreen';

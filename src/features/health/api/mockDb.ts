@@ -1,5 +1,5 @@
-import { zonedDateTimeToIso } from '../../../utils/dateTime';
-import type { HealthRecordDto } from '../types';
+import { zonedDateTimeToIso } from '@utils/dateTime';
+import type { HealthRecordDto } from '@features/health/types';
 
 const MOCK_TZ = 'Asia/Ho_Chi_Minh';
 const MOCK_PROFILE_ID = 'pr_test_mai';

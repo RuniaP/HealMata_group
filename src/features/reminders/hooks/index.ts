@@ -1,1 +1,1 @@
-export * from './useReminderBootstrap';
+export * from '@features/reminders/hooks/useReminderBootstrap';

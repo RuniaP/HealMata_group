@@ -1,4 +1,4 @@
-import type { PermissionState, PlannedReminder, ReminderPayload } from '../types';
+import type { PermissionState, PlannedReminder, ReminderPayload } from '@features/reminders/types';
 
 /** Cổng tới thông báo của thiết bị. */
 export interface NotificationPort {

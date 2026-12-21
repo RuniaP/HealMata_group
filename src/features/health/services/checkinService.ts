@@ -1,8 +1,8 @@
-import { zonedDateTimeToIso, todayDateString } from '../../../utils/dateTime';
-import { healthService } from './healthService';
-import type { CreateHealthRecordRequest, HealthRecordDto } from '../types';
-import type { CheckinDraft } from '../stores';
-import { QUESTIONNAIRE_VERSION } from '../utils/healthMeta';
+import { zonedDateTimeToIso, todayDateString } from '@utils/dateTime';
+import { healthService } from '@features/health/services/healthService';
+import type { CreateHealthRecordRequest, HealthRecordDto } from '@features/health/types';
+import type { CheckinDraft } from '@features/health/stores';
+import { QUESTIONNAIRE_VERSION } from '@features/health/utils/healthMeta';
 
 /** Lưu một lượt AI hỏi thăm. */
 export function buildCheckinRequest(timeZone: string, draft: CheckinDraft): CreateHealthRecordRequest {

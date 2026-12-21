@@ -1,28 +1,50 @@
-import { useTranslation } from '../../../../i18n/language';
-import React, { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { AuthInput, Card, ConfirmDialog, NoteText, PrimaryButton, ScreenContainer, StatusPill, SummaryList } from '../../../../components';
-import { useFocusResource } from '../../../../hooks/useFocusResource';
-import { ApiError, createIdempotencyKey } from '../../../../services/apiClient';
-import { useConnectivityStore } from '../../../../services/connectivity';
-import { colors, spacing, typography } from '../../../../theme';
-import type { AppStackParamList } from '../../../../types';
-import { AuthErrorState } from '../../../auth/components';
-import { StaffSimulator } from '../../components';
-import { supportService } from '../../services/supportService';
-import { toSupportErrorMessage } from '../../utils/supportErrors';
-import { DECISION_NOTE, NEED_CONNECTION_NOTE, STATUS_LABEL, caseSummaryRows, canAppeal, eventLine, validateFreeText } from '../../utils/supportMeta';
+import { useTranslation } from "@i18n/language";
+import React, { useCallback, useRef, useState } from "react";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import {
+  AuthInput,
+  Card,
+  ConfirmDialog,
+  NoteText,
+  PrimaryButton,
+  ScreenContainer,
+  StatusPill,
+  SummaryList,
+} from "@components/index";
+import { useFocusResource } from "@hooks/useFocusResource";
+import { ApiError, createIdempotencyKey } from "@services/apiClient";
+import { useConnectivityStore } from "@services/connectivity";
+import { colors, spacing, typography } from "@theme/index";
+import type { AppStackParamList } from "@app_types/index";
+import { AuthErrorState } from "@features/auth/components";
+import { StaffSimulator } from "@features/support/components";
+import { supportService } from "@features/support/services/supportService";
+import { toSupportErrorMessage } from "@features/support/utils/supportErrors";
+import {
+  DECISION_NOTE,
+  NEED_CONNECTION_NOTE,
+  STATUS_LABEL,
+  caseSummaryRows,
+  canAppeal,
+  eventLine,
+  validateFreeText,
+} from "@features/support/utils/supportMeta";
 
-type Props = NativeStackScreenProps<AppStackParamList, 'SupportCaseDetail'>;
+type Props = NativeStackScreenProps<AppStackParamList, "SupportCaseDetail">;
 
 /** Theo dõi và bổ sung (prototype HM-SCR-65). */
 export function SupportCaseDetailScreen({ navigation, route }: Props) {
   const tr = useTranslation();
   const { caseId } = route.params;
   const loader = useCallback(() => supportService.getCase(caseId), [caseId]);
-  const { status, data: c, error, reload } = useFocusResource(loader, { mapError: (e) => toSupportErrorMessage(e) });
-  const [text, setText] = useState('');
+  const {
+    status,
+    data: c,
+    error,
+    reload,
+  } = useFocusResource(loader, { mapError: (e) => toSupportErrorMessage(e) });
+  const [text, setText] = useState("");
   const [textError, setTextError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -32,18 +54,24 @@ export function SupportCaseDetailScreen({ navigation, route }: Props) {
 
   const onSupplement = async () => {
     if (busy) return;
-    const invalid = validateFreeText(text, 'Vui lòng nhập thông tin bổ sung');
+    const invalid = validateFreeText(text, "Vui lòng nhập thông tin bổ sung");
     setTextError(invalid);
     if (invalid) return;
-    if (useConnectivityStore.getState().isOffline()) return setNeedConnection(true);
-    const sig = [caseId, text.trim()].join('|');
-    if (!keyRef.current || keyRef.current.sig !== sig) keyRef.current = { sig, key: createIdempotencyKey() };
+    if (useConnectivityStore.getState().isOffline())
+      return setNeedConnection(true);
+    const sig = [caseId, text.trim()].join("|");
+    if (!keyRef.current || keyRef.current.sig !== sig)
+      keyRef.current = { sig, key: createIdempotencyKey() };
     setBusy(true);
     setActionError(null);
     setSent(false);
     try {
-      await supportService.supplement(caseId, { text: text.trim() }, keyRef.current.key);
-      setText('');
+      await supportService.supplement(
+        caseId,
+        { text: text.trim() },
+        keyRef.current.key,
+      );
+      setText("");
       setSent(true);
       await reload();
     } catch (e) {
@@ -59,12 +87,22 @@ export function SupportCaseDetailScreen({ navigation, route }: Props) {
   };
 
   return (
-    <ScreenContainer tab="Account" title="Theo dõi phản ánh" onBack={() => navigation.goBack()}>
-      {status === 'loading' && !c ? <ActivityIndicator color={colors.primary} /> : null}
-      {status === 'error' && !c ? (
+    <ScreenContainer
+      tab="Account"
+      title="Theo dõi phản ánh"
+      onBack={() => navigation.goBack()}
+    >
+      {status === "loading" && !c ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : null}
+      {status === "error" && !c ? (
         <Card>
           <Text style={styles.error}>{tr(error)}</Text>
-          <PrimaryButton title="Thử lại" variant="secondary" onPress={() => void reload()} />
+          <PrimaryButton
+            title="Thử lại"
+            variant="secondary"
+            onPress={() => void reload()}
+          />
         </Card>
       ) : null}
       {c ? (
@@ -76,25 +114,64 @@ export function SupportCaseDetailScreen({ navigation, route }: Props) {
             <Text style={styles.body}>{c.description}</Text>
             {c.decision ? (
               <>
-                <Text style={styles.decision}>{tr(`Kết quả: ${c.decision}`)}</Text>
+                <Text style={styles.decision}>
+                  {tr(`Kết quả: ${c.decision}`)}
+                </Text>
                 <NoteText>{tr(DECISION_NOTE)}</NoteText>
               </>
             ) : null}
             <View accessibilityRole="list" style={styles.timeline}>
               {c.history.map((e, i) => (
-                <Text key={`${e.at}-${i}`} style={styles.event}>• {tr(eventLine(e))}</Text>
+                <Text key={`${e.at}-${i}`} style={styles.event}>
+                  • {tr(eventLine(e))}
+                </Text>
               ))}
             </View>
           </Card>
           <Card>
-            <Text style={styles.heading}>{tr('Thông tin bổ sung')}</Text>
-            <AuthInput label="Nội dung bổ sung" value={text} onChangeText={(v) => { setText(v); setTextError(null); setSent(false); }} error={textError} multiline maxLength={2000} />
+            <Text style={styles.heading}>{tr("Thông tin bổ sung")}</Text>
+            <AuthInput
+              label="Nội dung bổ sung"
+              value={text}
+              onChangeText={(v) => {
+                setText(v);
+                setTextError(null);
+                setSent(false);
+              }}
+              error={textError}
+              multiline
+              maxLength={2000}
+            />
             <AuthErrorState message={actionError} />
-            {sent ? <NoteText>{tr('Đã gửi bổ sung. Thông tin được thêm vào dòng thời gian của ca.')}</NoteText> : null}
-            <PrimaryButton title={busy ? 'Đang gửi...' : 'Gửi bổ sung'} variant="secondary" onPress={() => void onSupplement()} />
-            {canAppeal(c) ? <PrimaryButton title="Yêu cầu xem xét lại quyết định" variant="secondary" onPress={() => navigation.navigate('SupportAppeal', { caseId })} /> : null}
-            <StaffSimulator caseId={caseId} status={c.status} onChanged={() => void reload()} />
-            <PrimaryButton title="Tạo phản ánh khác" variant="ghost" onPress={() => navigation.navigate('SupportCreate')} />
+            {sent ? (
+              <NoteText>
+                {tr(
+                  "Đã gửi bổ sung. Thông tin được thêm vào dòng thời gian của ca.",
+                )}
+              </NoteText>
+            ) : null}
+            <PrimaryButton
+              title={busy ? "Đang gửi..." : "Gửi bổ sung"}
+              variant="secondary"
+              onPress={() => void onSupplement()}
+            />
+            {canAppeal(c) ? (
+              <PrimaryButton
+                title="Yêu cầu xem xét lại quyết định"
+                variant="secondary"
+                onPress={() => navigation.navigate("SupportAppeal", { caseId })}
+              />
+            ) : null}
+            <StaffSimulator
+              caseId={caseId}
+              status={c.status}
+              onChanged={() => void reload()}
+            />
+            <PrimaryButton
+              title="Tạo phản ánh khác"
+              variant="ghost"
+              onPress={() => navigation.navigate("SupportCreate")}
+            />
           </Card>
         </>
       ) : null}
@@ -105,8 +182,16 @@ export function SupportCaseDetailScreen({ navigation, route }: Props) {
         message={NEED_CONNECTION_NOTE}
         onRequestClose={() => setNeedConnection(false)}
         actions={[
-          { title: 'Kết nối lại', variant: 'primary', onPress: () => void onReconnect() },
-          { title: 'Quay lại', variant: 'secondary', onPress: () => setNeedConnection(false) },
+          {
+            title: "Kết nối lại",
+            variant: "primary",
+            onPress: () => void onReconnect(),
+          },
+          {
+            title: "Quay lại",
+            variant: "secondary",
+            onPress: () => setNeedConnection(false),
+          },
         ]}
       />
     </ScreenContainer>
@@ -114,10 +199,30 @@ export function SupportCaseDetailScreen({ navigation, route }: Props) {
 }
 
 const styles = StyleSheet.create({
-  heading: { ...typography.heading, color: colors.textPrimary, marginBottom: spacing.sm },
-  body: { ...typography.lead, color: colors.textPrimary, marginVertical: spacing.md },
-  decision: { ...typography.subtitle, color: colors.textPrimary, marginBottom: spacing.sm },
+  heading: {
+    ...typography.heading,
+    color: colors.textPrimary,
+    marginBottom: spacing.sm,
+  },
+  body: {
+    ...typography.lead,
+    color: colors.textPrimary,
+    marginVertical: spacing.md,
+  },
+  decision: {
+    ...typography.subtitle,
+    color: colors.textPrimary,
+    marginBottom: spacing.sm,
+  },
   timeline: { marginTop: spacing.sm },
-  event: { ...typography.helper, color: colors.textSecondary, marginBottom: spacing.xs },
-  error: { ...typography.fieldError, color: colors.error, marginBottom: spacing.smMd },
+  event: {
+    ...typography.helper,
+    color: colors.textSecondary,
+    marginBottom: spacing.xs,
+  },
+  error: {
+    ...typography.fieldError,
+    color: colors.error,
+    marginBottom: spacing.smMd,
+  },
 });

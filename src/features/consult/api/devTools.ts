@@ -1,6 +1,6 @@
-import { shouldMock } from '../../auth/utils/demoConfig';
-import { bookingMock } from '../../booking/api/bookingApiMock';
-import { consultMock } from './consultApiMock';
+import { shouldMock } from '@features/auth/utils/demoConfig';
+import { bookingMock } from '@features/booking/api/bookingApiMock';
+import { consultMock } from '@features/consult/api/consultApiMock';
 
 /** Công cụ thử cho bản mock: giả lập gián đoạn kết nối và thao tác phía bác sĩ (app người dùng không làm được các việc này). */
 export const canSimulateDoctor = () => __DEV__ && shouldMock('consult');

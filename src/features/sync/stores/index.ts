@@ -1,1 +1,1 @@
-export * from './syncStore';
+export * from '@features/sync/stores/syncStore';

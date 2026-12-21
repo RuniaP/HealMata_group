@@ -1,10 +1,10 @@
-import { GROUP_BACKEND } from '../../auth/utils/demoConfig';
-import { healthService } from '../../health/services/healthService';
-import { medicationService } from '../../medication/services';
-import { createReportService } from './createReportService';
-import { getServerAnalysis } from './groupAnalysisApi';
-import { createGroupReportService } from './groupReportService';
-import { secureReportStore } from './reportStorage';
+import { GROUP_BACKEND } from '@features/auth/utils/demoConfig';
+import { healthService } from '@features/health/services/healthService';
+import { medicationService } from '@features/medication/services';
+import { createReportService } from '@features/reports/services/createReportService';
+import { getServerAnalysis } from '@features/reports/services/groupAnalysisApi';
+import { createGroupReportService } from '@features/reports/services/groupReportService';
+import { secureReportStore } from '@features/reports/services/reportStorage';
 
 /** Dịch vụ báo cáo dùng trong app: dữ liệu từ healthService và medicationService (backend thật hoặc mock). */
 const local = createReportService({

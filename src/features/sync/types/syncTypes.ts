@@ -1,5 +1,5 @@
-import type { DoseEventRequest } from '../../medication/types';
-import type { CreateHealthRecordRequest } from '../../health/types';
+import type { DoseEventRequest } from '@features/medication/types';
+import type { CreateHealthRecordRequest } from '@features/health/types';
 
 /** Thao tác được lưu trên máy khi offline (prototype Flow 09: Ghi nhận thuốc, Ghi nhận sức khỏe). */
 export type QueuedOpKind = 'DOSE_CONFIRM' | 'HEALTH_RECORD' | 'CARE_COMPLETE';

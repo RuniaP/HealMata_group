@@ -1,1 +1,1 @@
-export * from './StaffSimulator';
+export * from '@features/support/components/StaffSimulator';

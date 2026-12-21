@@ -1,8 +1,8 @@
 import { create } from 'zustand';
-import { ApiError } from '../../../services/apiClient';
-import { accountService } from '../services/accountService';
-import { secureDeletionRequestStorage } from '../services/deletionRequestStorage';
-import type { DeletionRequestDto, StoredDeletionRequest } from '../types';
+import { ApiError } from '@services/apiClient';
+import { accountService } from '@features/account/services/accountService';
+import { secureDeletionRequestStorage } from '@features/account/services/deletionRequestStorage';
+import type { DeletionRequestDto, StoredDeletionRequest } from '@features/account/types';
 
 type DeletionRequestState = {
   request: StoredDeletionRequest | null;

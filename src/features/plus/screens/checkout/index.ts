@@ -1,1 +1,1 @@
-export * from './PlusCheckoutScreen';
+export * from '@features/plus/screens/checkout/PlusCheckoutScreen';

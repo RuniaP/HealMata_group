@@ -1,6 +1,6 @@
-import { apiClient, type RequestOptions } from '../../../services/apiClient';
-import { tokenStorageService } from '../../auth/services/tokenStorageService';
-import type { EntitlementDto, PurchaseRequest, RestoreRequest } from '../types';
+import { apiClient, type RequestOptions } from '@services/apiClient';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
+import type { EntitlementDto, PurchaseRequest, RestoreRequest } from '@features/plus/types';
 
 /** Quyền lợi Family Plus. */
 export type PlusApi = {

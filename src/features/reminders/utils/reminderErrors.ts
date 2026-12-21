@@ -1,4 +1,4 @@
-import { ReminderError } from '../types';
+import { ReminderError } from '@features/reminders/types';
 
 export const toReminderErrorMessage = (error: unknown): string => {
   if (error instanceof ReminderError) {

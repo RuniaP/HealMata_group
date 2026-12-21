@@ -1,2 +1,2 @@
-export * from './authStore';
-export * from './authSelectors';
+export * from '@features/auth/stores/authStore';
+export * from '@features/auth/stores/authSelectors';

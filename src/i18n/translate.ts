@@ -1,4 +1,4 @@
-import english from './en.json';
+import english from '@i18n/en.json';
 
 export type Language = 'vi' | 'en';
 const messages = new Map(Object.entries(english));

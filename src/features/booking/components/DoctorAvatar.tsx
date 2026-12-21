@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, typography } from '../../../theme';
-import { doctorInitials } from '../utils/bookingMeta';
+import { colors, typography } from '@theme/index';
+import { doctorInitials } from '@features/booking/utils/bookingMeta';
 
 /** Ảnh đại diện bằng chữ cái đầu (hồ sơ bác sĩ là dữ liệu minh họa, không có ảnh thật). */
 export function DoctorAvatar({ name, size = 56 }: { name: string; size?: number }) {

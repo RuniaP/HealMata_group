@@ -1,9 +1,9 @@
 // Flow 03 của back-end nhóm (API_HANDOFF_FRONTEND, phần 3): Hôm nay, lần dùng, ghi nhận, lịch sử.
-import { apiClient } from '../../../services/apiClient';
-import { tokenStorageService } from '../../auth/services/tokenStorageService';
-import { createIdempotencyKey } from '../../../services/apiClient';
-import type { DoseEventDto, DoseEventRequest, DoseHistoryItem, DoseOccurrenceDto } from '../types';
-import type { MedicationApi } from './medicationApi';
+import { apiClient } from '@services/apiClient';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
+import { createIdempotencyKey } from '@services/apiClient';
+import type { DoseEventDto, DoseEventRequest, DoseHistoryItem, DoseOccurrenceDto } from '@features/medication/types';
+import type { MedicationApi } from '@features/medication/api/medicationApi';
 
 type Report = 'UNCONFIRMED' | 'CONFIRMED' | 'SKIPPED';
 type BeEvent = { event_id: string; type: string; reported_taken_at?: string | null; recorded_at: string; note?: string | null };

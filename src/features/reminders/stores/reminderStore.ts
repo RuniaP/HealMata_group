@@ -1,8 +1,8 @@
 import { create } from 'zustand';
-import { useAuthStore } from '../../auth/stores/authStore';
-import { reminderService } from '../services/reminderService';
-import type { PermissionState, ReminderStatus } from '../types';
-import { toReminderErrorMessage } from '../utils/reminderErrors';
+import { useAuthStore } from '@features/auth/stores/authStore';
+import { reminderService } from '@features/reminders/services/reminderService';
+import type { PermissionState, ReminderStatus } from '@features/reminders/types';
+import { toReminderErrorMessage } from '@features/reminders/utils/reminderErrors';
 
 type ReminderState = {
   status: ReminderStatus | null;

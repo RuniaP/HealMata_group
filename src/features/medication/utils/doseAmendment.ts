@@ -1,5 +1,5 @@
-import { dateInZone, formatTimeInZone, zonedDateTimeToIso } from '../../../utils/dateTime';
-import type { DoseEventDto, DoseEventRequest, DoseOccurrenceDto } from '../types';
+import { dateInZone, formatTimeInZone, zonedDateTimeToIso } from '@utils/dateTime';
+import type { DoseEventDto, DoseEventRequest, DoseOccurrenceDto } from '@features/medication/types';
 
 // Hiệu chỉnh lần dùng (prototype HM-SCR-13 · s13-edit, popup HM-POP-03).
 export type AmendStatus = 'CONFIRMED' | 'RETRACTED';

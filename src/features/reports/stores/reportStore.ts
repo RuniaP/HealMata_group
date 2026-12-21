@@ -1,7 +1,7 @@
 import { create } from 'zustand';
-import { useAuthStore } from '../../auth/stores/authStore';
-import { reportService } from '../services/reportService';
-import type { CreateReportInput, ReportDto } from '../types';
+import { useAuthStore } from '@features/auth/stores/authStore';
+import { reportService } from '@features/reports/services/reportService';
+import type { CreateReportInput, ReportDto } from '@features/reports/types';
 
 type ReportState = {
   /** Báo cáo đã lưu của tài khoản đang đăng nhập (mọi hồ sơ). */

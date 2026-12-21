@@ -1,10 +1,10 @@
-import { ApiError } from '../../../services/apiClient';
-import { getActorId, getActorName } from '../../../utils/actorContext';
-import { familyMock } from '../../family/api/mockDb';
-import type { AccessGrantDto } from '../../family/types';
-import type { CareAction, CarePerson, CareRole, CareTaskDto, CareVersioned, CreateCareTaskRequest, HandoffRequest, ReassignRequest } from '../types';
-import { isTerminal } from '../utils/careMeta';
-import type { CareApi } from './careApi';
+import { ApiError } from '@services/apiClient';
+import { getActorId, getActorName } from '@utils/actorContext';
+import { familyMock } from '@features/family/api/mockDb';
+import type { AccessGrantDto } from '@features/family/types';
+import type { CareAction, CarePerson, CareRole, CareTaskDto, CareVersioned, CreateCareTaskRequest, HandoffRequest, ReassignRequest } from '@features/care/types';
+import { isTerminal } from '@features/care/utils/careMeta';
+import type { CareApi } from '@features/care/api/careApi';
 
 // Máy chủ giả lập cho việc chăm sóc.
 const ME = '@me';

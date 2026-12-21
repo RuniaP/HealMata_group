@@ -1,6 +1,6 @@
-import { ApiError, CLIENT_ERROR } from '../../../services/apiClient';
-import type { NewQueuedOp, QueuedOp, QueuedOpKind, SubmitResult, SyncReport } from '../types';
-import type { SyncStorage } from './syncStorage';
+import { ApiError, CLIENT_ERROR } from '@services/apiClient';
+import type { NewQueuedOp, QueuedOp, QueuedOpKind, SubmitResult, SyncReport } from '@features/sync/types';
+import type { SyncStorage } from '@features/sync/services/syncStorage';
 
 /** Số thao tác tối đa lưu trên máy cho một tài khoản (kho bảo mật có giới hạn). */
 export const MAX_QUEUED_OPS = 30;

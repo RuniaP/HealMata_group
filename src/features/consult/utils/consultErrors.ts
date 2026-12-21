@@ -1,5 +1,5 @@
-import { ApiError } from '../../../services/apiClient';
-import { toBookingErrorMessage } from '../../booking/utils/bookingErrors';
+import { ApiError } from '@services/apiClient';
+import { toBookingErrorMessage } from '@features/booking/utils/bookingErrors';
 
 /** Thông báo lỗi cho chuẩn bị, tham gia và tài liệu. */
 export const toConsultErrorMessage = (error: unknown, isWrite = false): string => {

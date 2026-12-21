@@ -1,1 +1,1 @@
-export * from './DataAccountScreen';
+export * from '@features/account/screens/dataAccount/DataAccountScreen';

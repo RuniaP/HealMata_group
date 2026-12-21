@@ -1,1 +1,1 @@
-export * from './CareBoardScreen';
+export * from '@features/care/screens/board/CareBoardScreen';

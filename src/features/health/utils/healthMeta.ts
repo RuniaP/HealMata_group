@@ -1,4 +1,4 @@
-import type { CheckinAnswers, CheckinQuestionId, HealthMetric, HealthRecordDto, HealthSource } from '../types';
+import type { CheckinAnswers, CheckinQuestionId, HealthMetric, HealthRecordDto, HealthSource } from '@features/health/types';
 
 export const METRICS: { value: HealthMetric; label: string; unit: string; hint: string }[] = [
   { value: 'BLOOD_PRESSURE', label: 'Huyết áp', unit: 'mmHg', hint: 'Ví dụ 118 / 76' },

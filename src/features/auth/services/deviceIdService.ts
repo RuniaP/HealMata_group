@@ -1,5 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
-import { createIdempotencyKey } from '../../../services/apiClient';
+import { createIdempotencyKey } from '@services/apiClient';
 
 const KEY = 'healmata.device.id';
 let cached: string | null = null;

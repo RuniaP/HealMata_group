@@ -1,8 +1,8 @@
-import { getActorName } from '../../../utils/actorContext';
-import { ApiError } from '../../../services/apiClient';
-import type { DoseHistoryItem, ScheduleDto } from '../types';
-import type { MedicationApi } from './medicationApi';
-import { addDaysTo, dateString, mockState, nextId, occurrencesFor, parseOccurrenceId } from './mockDb';
+import { getActorName } from '@utils/actorContext';
+import { ApiError } from '@services/apiClient';
+import type { DoseHistoryItem, ScheduleDto } from '@features/medication/types';
+import type { MedicationApi } from '@features/medication/api/medicationApi';
+import { addDaysTo, dateString, mockState, nextId, occurrencesFor, parseOccurrenceId } from '@features/medication/api/mockDb';
 
 // API giả lập có cùng hình dạng với Backend Handoff.
 const wait = (ms = 350) => new Promise<void>((r) => setTimeout(r, ms));

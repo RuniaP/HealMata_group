@@ -1,5 +1,5 @@
-import { addDays, dateInZone } from '../../../utils/dateTime';
-import type { HealthMetric, HealthRecordDto } from '../types';
+import { addDays, dateInZone } from '@utils/dateTime';
+import type { HealthMetric, HealthRecordDto } from '@features/health/types';
 
 export type ChartDay = { date: string; label: string; values: number[] | null; text: string };
 

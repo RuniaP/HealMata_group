@@ -1,1 +1,1 @@
-export * from './InviteReviewScreen';
+export * from '@features/family/screens/inviteReview/InviteReviewScreen';

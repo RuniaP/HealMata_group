@@ -1,16 +1,16 @@
-import { useTranslation } from '../i18n/language';
-import { LanguageButton } from './LanguageButton';
-import React from 'react';
-import { Modal, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, radius, shadows, spacing, typography } from '../theme';
-import { KeyboardAwareScrollView } from './KeyboardAwareScrollView';
-import { PrimaryButton } from './PrimaryButton';
+import { useTranslation } from "@i18n/language";
+import { LanguageButton } from "@components/LanguageButton";
+import React from "react";
+import { Modal, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { colors, radius, shadows, spacing, typography } from "@theme/index";
+import { KeyboardAwareScrollView } from "@components/KeyboardAwareScrollView";
+import { PrimaryButton } from "@components/PrimaryButton";
 
 type Action = {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  variant?: "primary" | "secondary" | "ghost" | "danger";
   loading?: boolean;
 };
 
@@ -25,14 +25,29 @@ type Props = {
 };
 
 /** Hộp thoại xác nhận dạng bottom sheet (popup HM-POP của prototype). */
-export function ConfirmDialog({ visible, title, message, children, actions, onRequestClose }: Props) {
+export function ConfirmDialog({
+  visible,
+  title,
+  message,
+  children,
+  actions,
+  onRequestClose,
+}: Props) {
   const tr = useTranslation();
   const insets = useSafeAreaInsets();
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onRequestClose}>
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      onRequestClose={onRequestClose}
+    >
       <KeyboardAwareScrollView
         style={styles.overlay}
-        contentContainerStyle={[styles.content, { paddingBottom: spacing.smMd + insets.bottom }]}
+        contentContainerStyle={[
+          styles.content,
+          { paddingBottom: spacing.smMd + insets.bottom },
+        ]}
       >
         <View style={styles.dialog}>
           <View style={styles.header}>
@@ -42,7 +57,13 @@ export function ConfirmDialog({ visible, title, message, children, actions, onRe
           {message ? <Text style={styles.message}>{tr(message)}</Text> : null}
           {children}
           {actions.map((a) => (
-            <PrimaryButton key={a.title} title={a.title} variant={a.variant} loading={a.loading} onPress={a.onPress} />
+            <PrimaryButton
+              key={a.title}
+              title={a.title}
+              variant={a.variant}
+              loading={a.loading}
+              onPress={a.onPress}
+            />
           ))}
         </View>
       </KeyboardAwareScrollView>
@@ -52,7 +73,7 @@ export function ConfirmDialog({ visible, title, message, children, actions, onRe
 
 const styles = StyleSheet.create({
   overlay: { backgroundColor: colors.overlay },
-  content: { flexGrow: 1, justifyContent: 'flex-end', padding: spacing.smMd },
+  content: { flexGrow: 1, justifyContent: "flex-end", padding: spacing.smMd },
   dialog: {
     backgroundColor: colors.surface,
     borderRadius: radius.modal,
@@ -60,7 +81,11 @@ const styles = StyleSheet.create({
     gap: spacing.smMd - 2,
     ...shadows.popup,
   },
-  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  header: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   title: { flex: 1, ...typography.heading, color: colors.textPrimary },
-  message: { ...typography.body, color: colors.textSecondary, marginBottom: spacing.sm },
+  message: {
+    ...typography.body,
+    color: colors.textSecondary,
+    marginBottom: spacing.sm,
+  },
 });

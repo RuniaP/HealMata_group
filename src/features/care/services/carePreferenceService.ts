@@ -1,6 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
-import { DEFAULT_CARE_REMINDERS } from '../utils/careMeta';
-import type { CareReminderPreference } from '../types';
+import { DEFAULT_CARE_REMINDERS } from '@features/care/utils/careMeta';
+import type { CareReminderPreference } from '@features/care/types';
 
 /** Tùy chọn nhắc phối hợp (HM-SCR-48) theo tài khoản, lưu trên máy này. */
 const key = (accountId: string) => `healmata.care.reminders.${accountId.replace(/[^A-Za-z0-9._-]/g, '_')}`;

@@ -1,4 +1,4 @@
-import { dateInZone, zonedDateTimeToIso } from '../../../utils/dateTime';
+import { dateInZone, zonedDateTimeToIso } from '@utils/dateTime';
 
 export const validateCareTitle = (v: string) => {
   const t = v.trim();

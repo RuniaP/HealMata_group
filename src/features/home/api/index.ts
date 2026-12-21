@@ -1,1 +1,1 @@
-export * from './todayApi';
+export * from '@features/home/api/todayApi';

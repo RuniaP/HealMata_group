@@ -1,7 +1,7 @@
-import { ApiError } from '../../../services/apiClient';
-import type { BookingDto, BookingPolicyDto, DoctorDto, HoldDto, HoldRequest, PayResponse, SlotDto } from '../types';
-import { CHANGE_WINDOW_MS, HOLD_MS, SLOTS, defaultBookingDate, slotStartIso } from '../utils/bookingMeta';
-import type { BookingApi } from './bookingApi';
+import { ApiError } from '@services/apiClient';
+import type { BookingDto, BookingPolicyDto, DoctorDto, HoldDto, HoldRequest, PayResponse, SlotDto } from '@features/booking/types';
+import { CHANGE_WINDOW_MS, HOLD_MS, SLOTS, defaultBookingDate, slotStartIso } from '@features/booking/utils/bookingMeta';
+import type { BookingApi } from '@features/booking/api/bookingApi';
 
 export const DOCTORS: DoctorDto[] = [
   { doctor_id: 'dr_cindy', name: 'BS. Cindy Hoa', specialty: 'Nội tổng quát', experience: '15 năm kinh nghiệm', rating: '4.9', price_vnd: 240000 },

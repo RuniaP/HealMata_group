@@ -1,5 +1,5 @@
-import { shouldMock } from '../../auth/utils/demoConfig';
-import { familyMock } from './mockDb';
+import { shouldMock } from '@features/auth/utils/demoConfig';
+import { familyMock } from '@features/family/api/mockDb';
 
 /** Công cụ thử nghiệm cho bản giả lập: mô phỏng bên kia (người nhận chấp nhận lời mời, chủ hồ sơ xác nhận). */
 export const canSimulateOtherSide = () => __DEV__ && shouldMock('family');

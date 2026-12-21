@@ -1,5 +1,5 @@
-import type { DoseEventDto, DoseHistoryItem, RecurrenceDto, ScheduleDto } from '../../medication/types';
-import type { HealthRecordDto } from '../../health/types';
+import type { DoseEventDto, DoseHistoryItem, RecurrenceDto, ScheduleDto } from '@features/medication/types';
+import type { HealthRecordDto } from '@features/health/types';
 
 // ---- Xuất dữ liệu (prototype HM-SCR-22) ----
 export type ExportType = 'ALL' | 'MEDICATION' | 'HEALTH';

@@ -1,5 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
-import type { ReminderPlanResult } from '../types';
+import type { ReminderPlanResult } from '@features/reminders/types';
 
 export type StoredReminderPreference = { enabled: boolean; plan: ReminderPlanResult | null };
 

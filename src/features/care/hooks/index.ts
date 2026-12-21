@@ -1,1 +1,1 @@
-export * from './useCareTask';
+export * from '@features/care/hooks/useCareTask';

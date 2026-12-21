@@ -1,5 +1,5 @@
-import { ApiError } from '../../../services/apiClient';
-import { toAuthErrorMessage } from '../../auth/utils/authErrorMapper';
+import { ApiError } from '@services/apiClient';
+import { toAuthErrorMessage } from '@features/auth/utils/authErrorMapper';
 
 /** Thông báo lỗi cho Thuốc. */
 export function toMedicationErrorMessage(error: unknown, isWrite = false): string {

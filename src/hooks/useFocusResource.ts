@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { toAuthErrorMessage } from '../features/auth/utils/authErrorMapper';
+import { toAuthErrorMessage } from '@features/auth/utils/authErrorMapper';
 
 type State<T> = { status: 'loading' | 'ready' | 'error'; data: T | null; error: string | null };
 

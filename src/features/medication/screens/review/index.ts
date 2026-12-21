@@ -1,1 +1,1 @@
-export * from './MedicationReviewScreen';
+export * from '@features/medication/screens/review/MedicationReviewScreen';

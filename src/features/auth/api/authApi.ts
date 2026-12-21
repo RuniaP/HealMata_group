@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
-import { ApiError, apiClient } from '../../../services/apiClient';
-import { deviceIdService } from '../services/deviceIdService';
-import { tokenStorageService } from '../services/tokenStorageService';
+import { ApiError, apiClient } from '@services/apiClient';
+import { deviceIdService } from '@features/auth/services/deviceIdService';
+import { tokenStorageService } from '@features/auth/services/tokenStorageService';
 import type {
   AcceptedResponse,
   CreateProfileRequest,
@@ -16,9 +16,9 @@ import type {
   RecoveryRequest,
   RegistrationRequest,
   SessionResponse,
-} from '../types';
-import { normalizeEmail } from '../validations/authValidators';
-import { HONOR_FIRST_SETUP_FLAG } from '../utils/demoConfig';
+} from '@features/auth/types';
+import { normalizeEmail } from '@features/auth/validations/authValidators';
+import { HONOR_FIRST_SETUP_FLAG } from '@features/auth/utils/demoConfig';
 
 // Backend thật: API_HANDOFF_FRONTEND (Flow 01), base URL https://healthmata-api.onrender.com/api/v1.
 export const AUTH_ENDPOINTS = {

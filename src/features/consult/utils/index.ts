@@ -1,2 +1,2 @@
-export * from './consultMeta';
-export * from './consultErrors';
+export * from '@features/consult/utils/consultMeta';
+export * from '@features/consult/utils/consultErrors';

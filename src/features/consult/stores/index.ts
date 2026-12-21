@@ -1,1 +1,1 @@
-export * from './deviceStore';
+export * from '@features/consult/stores/deviceStore';

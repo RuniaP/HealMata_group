@@ -1,6 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
 import { create } from 'zustand';
-import { translator, type Language } from './translate';
+import { translator, type Language } from '@i18n/translate';
 
 const KEY = 'healmata.language';
 type Preference = { language: Language; ready: boolean };

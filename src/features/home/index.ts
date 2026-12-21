@@ -1,3 +1,3 @@
-export * from './api';
-export * from './hooks';
-export * from './screens';
+export * from '@features/home/api';
+export * from '@features/home/hooks';
+export * from '@features/home/screens';

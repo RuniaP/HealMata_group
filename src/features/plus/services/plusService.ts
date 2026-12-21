@@ -1,6 +1,6 @@
-import { shouldMock } from '../../auth/utils/demoConfig';
-import { plusApi } from '../api/plusApi';
-import { plusApiMock } from '../api/plusApiMock';
+import { shouldMock } from '@features/auth/utils/demoConfig';
+import { plusApi } from '@features/plus/api/plusApi';
+import { plusApiMock } from '@features/plus/api/plusApiMock';
 
 export const plusService = shouldMock('plus') ? plusApiMock : plusApi;
 

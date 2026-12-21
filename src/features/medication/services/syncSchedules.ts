@@ -1,5 +1,5 @@
-import { scheduleApi } from '../api/medicationApi';
-import { dateString, mockState } from '../api/mockDb';
+import { scheduleApi } from '@features/medication/api/medicationApi';
+import { dateString, mockState } from '@features/medication/api/mockDb';
 
 /** Back-end chỉ có lịch thuốc, chưa có API "Hôm nay" và lần dùng. */
 export async function syncSchedules(profileId: string): Promise<void> {

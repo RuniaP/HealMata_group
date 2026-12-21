@@ -1,8 +1,8 @@
-import { ApiError } from '../../../services/apiClient';
-import { todayDateString } from '../../../utils/dateTime';
-import type { EntitlementDto } from '../types';
-import { PLUS_PRICE_VND, addMonths } from '../utils/plusMeta';
-import type { PlusApi } from './plusApi';
+import { ApiError } from '@services/apiClient';
+import { todayDateString } from '@utils/dateTime';
+import type { EntitlementDto } from '@features/plus/types';
+import { PLUS_PRICE_VND, addMonths } from '@features/plus/utils/plusMeta';
+import type { PlusApi } from '@features/plus/api/plusApi';
 
 const empty = (): EntitlementDto => ({ status: 'INACTIVE', transaction_ref: null, verified: false, renew: false, expires_on: null, price_vnd: PLUS_PRICE_VND, period: 'MONTHLY' });
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;

@@ -1,5 +1,5 @@
-import { addDays } from '../../../utils/dateTime';
-import type { EntitlementDto, PlusStatus, StoreResult } from '../types';
+import { addDays } from '@utils/dateTime';
+import type { EntitlementDto, PlusStatus, StoreResult } from '@features/plus/types';
 
 export const PLUS_PRICE_VND = 59000;
 export const PLUS_STATUS_LABEL: Record<PlusStatus, string> = {
